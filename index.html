@@ -27,6 +27,7 @@
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     img { max-width: 100%; display: block; }
     .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
@@ -57,20 +58,48 @@
     }
     .lang-btn:hover { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
 
+    /* Hero с плавной сменой фото при скролле */
     .hero {
-      position: relative; min-height: 86vh; display: flex;
-      align-items: center; justify-content: center; text-align: center;
-      padding: 96px 0; overflow: hidden; border-bottom: 1px solid var(--border);
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 96px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at top, #18181b 0%, #09090b 75%);
     }
-    .hero-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center; opacity: 0.45; z-index: 0;
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .hero-slide.active {
+      opacity: 0.45;
+      transform: scale(1);
     }
     .hero::after {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle at center, rgba(9,9,11,0.3) 0%, rgba(9,9,11,0.92) 82%);
-      z-index: 1; pointer-events: none;
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(9,9,11,0.28) 0%, rgba(9,9,11,0.94) 84%);
+      z-index: 1;
+      pointer-events: none;
     }
     .hero .container { position: relative; z-index: 2; max-width: 820px; }
     .eyebrow {
@@ -101,12 +130,17 @@
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); overflow: hidden;
-      transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease, box-shadow 0.45s ease;
     }
-    .card:hover { transform: translateY(-4px); background: var(--surface-hover); border-color: rgba(255,255,255,0.16); }
+    .card:hover {
+      transform: translateY(-6px);
+      background: var(--surface-hover);
+      border-color: rgba(255,255,255,0.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
     .card-media { aspect-ratio: 4 / 3; overflow: hidden; background: #18181b; }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-    .card:hover .card-media img { transform: scale(1.04); }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card:hover .card-media img { transform: scale(1.07); }
     .card-body { padding: 24px; }
     .card-num { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.12em; margin-bottom: 10px; }
     .card h3 { font-size: 1.22rem; font-weight: 400; margin: 0 0 12px; }
@@ -138,8 +172,10 @@
     .alpinism-photo {
       border-radius: var(--radius); overflow: hidden;
       border: 1px solid var(--border); background: #141417; min-height: 280px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .alpinism-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
+    .alpinism-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .alpinism-photo:hover img { transform: scale(1.04); }
 
     .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .tag {
@@ -159,11 +195,27 @@
 
     footer { padding: 32px 0; color: #71717a; font-size: 0.85rem; text-align: center; }
 
+    /* Плавное появление при листании вниз */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @media (max-width: 768px) {
       nav { display: none; }
       section { padding: 68px 0; }
       .two-col { grid-template-columns: 1fr; gap: 32px; }
-      .hero { min-height: 76vh; padding: 72px 0; }
+      .hero { min-height: 86vh; padding: 72px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-slide, .card, .card-media img { transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -182,9 +234,9 @@
     </div>
   </header>
 
-  <section class="hero">
-    <img class="hero-bg" data-role="hero" alt="Vysokie Horizonty">
-    <div class="container">
+  <section class="hero" id="hero">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="container reveal visible">
       <span class="eyebrow" data-ru="Минск, Беларусь" data-en="Minsk, Belarus">Минск, Беларусь</span>
       <h1 data-ru="Промышленный альпинизм и фасадные работы"
           data-en="Industrial Alpinism & Facade Works">
@@ -200,10 +252,10 @@
 
   <section id="services">
     <div class="container">
-      <div class="section-label">01 — <span data-ru="Услуги" data-en="Services">Услуги</span></div>
-      <h2 data-ru="Наши главные услуги" data-en="Our Main Services">Наши главные услуги</h2>
+      <div class="section-label reveal">01 — <span data-ru="Услуги" data-en="Services">Услуги</span></div>
+      <h2 class="reveal" data-ru="Наши главные услуги" data-en="Our Main Services">Наши главные услуги</h2>
       <div class="services-grid">
-        <article class="card">
+        <article class="card reveal">
           <div class="card-media">
             <img data-role="otliv" alt="Монтаж отливов">
           </div>
@@ -217,7 +269,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="card-media">
             <img data-role="uteplenie" alt="Утепление фасадов">
           </div>
@@ -231,7 +283,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <div class="card-media">
             <img data-role="shvy" alt="Герметизация швов">
           </div>
@@ -250,17 +302,17 @@
 
   <section id="repair">
     <div class="container">
-      <div class="section-label">02 — <span data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</span></div>
-      <h2 data-ru="Виды ремонта фасада" data-en="Facade Repair Types">Виды ремонта фасада</h2>
+      <div class="section-label reveal">02 — <span data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</span></div>
+      <h2 class="reveal" data-ru="Виды ремонта фасада" data-en="Facade Repair Types">Виды ремонта фасада</h2>
       <div class="two-col">
-        <div>
+        <div class="reveal">
           <h3 data-ru="Комплексный подход" data-en="Comprehensive Approach">Комплексный подход</h3>
           <p data-ru="Фасадные работы промышленными альпинистами — комплекс мер для улучшения характеристик, защитных и теплосберегающих свойств. Перед высотными фасадными работами монтажники смотрят на состояние элементов постройки, дают рекомендации и подбирают способ реставрации."
              data-en="Facade works by industrial climbers improve protective and thermal properties. Before starting high-rise work, we inspect the building, give recommendations, and choose the best restoration method.">
             Фасадные работы промышленными альпинистами — комплекс мер для улучшения характеристик, защитных и теплосберегающих свойств. Перед высотными фасадными работами монтажники смотрят на состояние элементов постройки, дают рекомендации и подбирают способ реставрации.
           </p>
         </div>
-        <div>
+        <div class="reveal">
           <h3 data-ru="Что мы выполняем" data-en="What We Do">Что мы выполняем</h3>
           <ul class="minimal-list">
             <li data-ru="Мойка от загрязнений" data-en="Dirt and grime washing">Мойка от загрязнений</li>
@@ -276,9 +328,9 @@
 
   <section id="about">
     <div class="container">
-      <div class="section-label">03 — <span data-ru="О нас" data-en="About">О нас</span></div>
-      <h2 data-ru="Кто мы" data-en="Who We Are">Кто мы</h2>
-      <div class="about-lead">
+      <div class="section-label reveal">03 — <span data-ru="О нас" data-en="About">О нас</span></div>
+      <h2 class="reveal" data-ru="Кто мы" data-en="Who We Are">Кто мы</h2>
+      <div class="about-lead reveal">
         <p data-ru="Мы — Vysokie Horizonty. Работаем в промышленном альпинизме и выполняем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надёжно служить долгие годы."
            data-en="We are Vysokie Horizonty. We specialize in industrial alpinism and provide a full range of facade works: drip edges, insulation, seam sealing, and more. We focus on results that last for years.">
           Мы — Vysokie Horizonty. Работаем в промышленном альпинизме и выполняем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надёжно служить долгие годы.
@@ -294,7 +346,7 @@
       </div>
 
       <div class="values-grid">
-        <div class="value-item">
+        <div class="value-item reveal">
           <div class="value-num">01</div>
           <h3 data-ru="Опыт" data-en="Experience">Опыт</h3>
           <p data-ru="Работаем на высоте безопасно и аккуратно. За плечами годы проектов и довольных клиентов."
@@ -302,7 +354,7 @@
             Работаем на высоте безопасно и аккуратно. За плечами годы проектов и довольных клиентов.
           </p>
         </div>
-        <div class="value-item">
+        <div class="value-item reveal">
           <div class="value-num">02</div>
           <h3 data-ru="Качество" data-en="Quality">Качество</h3>
           <p data-ru="Используем проверенные материалы и современные методы. Гарантируем долговечный результат."
@@ -310,7 +362,7 @@
             Используем проверенные материалы и современные методы. Гарантируем долговечный результат.
           </p>
         </div>
-        <div class="value-item">
+        <div class="value-item reveal">
           <div class="value-num">03</div>
           <h3 data-ru="Скорость" data-en="Speed">Скорость</h3>
           <p data-ru="Делаем работу быстро, но без спешки. Соблюдаем сроки и бережно относимся к вашему имуществу."
@@ -324,9 +376,9 @@
 
   <section>
     <div class="container">
-      <div class="section-label">04 — <span data-ru="Технологии" data-en="Equipment">Технологии</span></div>
+      <div class="section-label reveal">04 — <span data-ru="Технологии" data-en="Equipment">Технологии</span></div>
       <div class="two-col">
-        <div>
+        <div class="reveal">
           <h2 style="margin-bottom: 24px;" data-ru="Промышленный альпинизм" data-en="Industrial Alpinism">Промышленный альпинизм</h2>
           <p data-ru="Часто при строительстве, ремонте и благоустройстве требуются альпинисты. Там, где нельзя поставить неповоротливую автовышку, нужны промышленные альпинисты. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги."
              data-en="Industrial climbers are often required in construction, renovation, and landscaping. Where a bulky aerial lift cannot reach, industrial climbers are essential for installation, repair, painting, and cleaning services.">
@@ -342,7 +394,7 @@
             <span class="tag" data-ru="Верёвочный доступ" data-en="Rope Access">Верёвочный доступ</span>
           </div>
         </div>
-        <div class="alpinism-photo">
+        <div class="alpinism-photo reveal">
           <img data-role="lift" alt="Автовышка Genie Z-60/34">
         </div>
       </div>
@@ -350,7 +402,7 @@
   </section>
 
   <section id="contact" class="contact">
-    <div class="container">
+    <div class="container reveal">
       <div class="section-label">05 — <span data-ru="Контакты" data-en="Contacts">Контакты</span></div>
       <p data-ru="Минск, Беларусь · Максим и Ян" data-en="Minsk, Belarus · Maxim and Yan">Минск, Беларусь · Максим и Ян</p>
       <a class="email-link" href="mailto:mkulikau@mail.ru">mkulikau@mail.ru</a>
@@ -367,9 +419,25 @@
   </footer>
 
   <script>
+    // 1. Плавное появление блоков при прокрутке вниз
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (!el.classList.contains('visible')) observer.observe(el);
+    });
+
+    // 2. Фото, плавная смена фона и распределение файлов из GitHub
     async function initPhotos() {
       const imgs = document.querySelectorAll('img[data-role]');
       const assigned = {};
+      let allRepoImages = [];
 
       async function tryLoad(role, filename) {
         return new Promise(resolve => {
@@ -380,7 +448,6 @@
         });
       }
 
-      // Сначала проверяем стандартные имена и IMG_4599.jpeg для главной
       const preferred = {
         hero: ['hero.jpg', 'hero.jpeg', 'hero.png', 'IMG_4599.jpeg', 'IMG_4599.jpg'],
         otliv: ['otliv.jpg', 'otliv.jpeg', 'otliv.png'],
@@ -395,31 +462,29 @@
         }
       }
 
-      // Подтягиваем все фото из репозитория (включая UUID-имена)
       try {
-        const res = await fetch('https://api.github.com/repos/banksym/banksym.github.io/contents/?ref=main');
+        const res = await fetch('https://api.github.com/repos/banksym/banksym.github.io/contents/?ref=main&t=' + Date.now());
         if (res.ok) {
           const data = await res.json();
-          const imageFiles = data
+          allRepoImages = data
             .filter(item => item.type === 'file' && /\.(jpe?g|png|webp)$/i.test(item.name))
             .map(item => item.name);
 
           const used = new Set(Object.values(assigned));
-          const roles = ['hero', 'otliv', 'uteplenie', 'shvy', 'lift'];
 
-          // Если главное фото ещё не найдено — берём IMG_4599 или первое фото
+          // Главное фото — IMG_4599 или первое доступное
           if (!assigned.hero) {
-            const img4599 = imageFiles.find(f => /4599/i.test(f) && !used.has(f));
+            const img4599 = allRepoImages.find(f => /4599/i.test(f) && !used.has(f));
             if (img4599) {
               assigned.hero = img4599;
               used.add(img4599);
             }
           }
 
-          // Остальные фото распределяем по свободным слотам
+          const roles = ['hero', 'otliv', 'uteplenie', 'shvy', 'lift'];
           for (const role of roles) {
-            if (!assigned[role] && imageFiles.length > 0) {
-              const next = imageFiles.find(f => !used.has(f));
+            if (!assigned[role]) {
+              const next = allRepoImages.find(f => !used.has(f));
               if (next) {
                 assigned[role] = next;
                 used.add(next);
@@ -429,6 +494,7 @@
         }
       } catch (e) {}
 
+      // Расставляем фото в карточки и блок альпинизма
       imgs.forEach(img => {
         const role = img.getAttribute('data-role');
         if (assigned[role]) {
@@ -437,12 +503,90 @@
           img.style.display = 'none';
         }
       });
+
+      // Собираем список фото для плавной смены на главном экране
+      const heroFiles = [];
+      if (assigned.hero) heroFiles.push(assigned.hero);
+      allRepoImages.forEach(f => {
+        if (!heroFiles.includes(f)) heroFiles.push(f);
+      });
+      Object.values(assigned).forEach(f => {
+        if (f && !heroFiles.includes(f)) heroFiles.push(f);
+      });
+
+      setupHeroSlider(heroFiles);
+    }
+
+    // 3. Плавная смена фоновых фото на главной при прокрутке + автоперелистывание
+    function setupHeroSlider(files) {
+      const container = document.getElementById('heroSlides');
+      const hero = document.getElementById('hero');
+      if (!container || !hero || !files.length) return;
+
+      container.innerHTML = '';
+      const slides = files.slice(0, 5).map((src, i) => {
+        const img = document.createElement('img');
+        img.className = 'hero-slide' + (i === 0 ? ' active' : '');
+        img.src = src;
+        img.alt = 'Vysokie Horizonty';
+        container.appendChild(img);
+        return img;
+      });
+
+      let current = 0;
+      let autoTimer = null;
+
+      function setActive(index) {
+        if (index === current || index < 0 || index >= slides.length) return;
+        slides[current].classList.remove('active');
+        current = index;
+        slides[current].classList.add('active');
+      }
+
+      // Плавная смена фото в зависимости от прокрутки вниз
+      function onScroll() {
+        const rect = hero.getBoundingClientRect();
+        const heroHeight = Math.max(hero.offsetHeight, 1);
+        const scrolled = Math.min(1, Math.max(0, -rect.top / (heroHeight * 0.9)));
+        const index = Math.min(slides.length - 1, Math.floor(scrolled * slides.length));
+
+        setActive(index);
+
+        // Лёгкий параллакс фона
+        slides.forEach((slide, i) => {
+          if (i === current) {
+            slide.style.transform = `scale(1.02) translateY(${scrolled * 36}px)`;
+          }
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Мягкое перелистывание раз в 4.5 сек, пока пользователь на самом верху
+      function startAuto() {
+        stopAuto();
+        if (slides.length < 2) return;
+        autoTimer = setInterval(() => {
+          if (window.scrollY < 80) {
+            const next = (current + 1) % slides.length;
+            setActive(next);
+          }
+        }, 4500);
+      }
+      function stopAuto() {
+        if (autoTimer) clearInterval(autoTimer);
+      }
+
+      startAuto();
     }
 
     initPhotos();
 
+    // Переключатель RU / EN
     const btn = document.getElementById('langToggle');
     let currentLang = localStorage.getItem('lang') || 'ru';
+
     function setLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -452,7 +596,11 @@
       });
       localStorage.setItem('lang', lang);
     }
-    btn.addEventListener('click', () => setLang(currentLang === 'ru' ? 'en' : 'ru'));
+
+    btn.addEventListener('click', () => {
+      setLang(currentLang === 'ru' ? 'en' : 'ru');
+    });
+
     setLang(currentLang);
   </script>
 </body>
