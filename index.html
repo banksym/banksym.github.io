@@ -3,201 +3,167 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vysokie Horizonty — промышленный альпинизм и фасадные работы</title>
-  <meta name="description" content="Промышленный альпинизм и фасадные работы в Минске. Монтаж отливов, утепление, герметизация швов, ремонт фасадов, автовышки Sinoboom и Genie.">
+  <title>Vysokie Horizonty — Промышленный альпинизм и фасадные работы</title>
+  <meta name="description" content="Vysokie Horizonty — промышленный альпинизм и фасадные работы в Минске. Монтаж отливов, утепление фасадов, герметизация швов, ремонт фасадов. Автовышки Sinoboom и Genie.">
   <style>
     :root {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --border: #262626;
-      --text: #f5f5f5;
-      --muted: #a3a3a3;
-      --accent: #bbf7d0;
+      --bg: #09090b;
+      --surface: #111113;
+      --surface-hover: #17171a;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #d4f7dc;
+      --accent-dark: #052e16;
+      --radius: 18px;
+      --container: 1080px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    img { max-width: 100%; display: block; }
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(20, 20, 20, 0.92);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 68px;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 10px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 16px;
     }
     .brand {
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      color: var(--text);
-      text-decoration: none;
+      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text); text-decoration: none; white-space: nowrap;
     }
-    nav {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s ease; }
     nav a:hover { color: var(--text); }
     .lang-btn {
-      background: var(--accent);
-      color: #052e16;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
+      background: transparent; color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+      cursor: pointer; transition: all 0.2s ease;
     }
+    .lang-btn:hover { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
+
     .hero {
-      padding: 88px 0 72px;
-      background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
-      border-bottom: 1px solid var(--border);
-      text-align: center;
+      position: relative; min-height: 86vh; display: flex;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 96px 0; overflow: hidden; border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top, #18181b 0%, #09090b 75%);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; opacity: 0.45; z-index: 0;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(9,9,11,0.3) 0%, rgba(9,9,11,0.92) 82%);
+      z-index: 1; pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 2; max-width: 820px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
     }
     .hero h1 {
-      font-size: clamp(2rem, 6vw, 3.6rem);
-      line-height: 1.12;
-      font-weight: 400;
-      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 6.5vw, 4.1rem); line-height: 1.08;
+      font-weight: 300; letter-spacing: -0.02em; margin: 0 0 24px;
     }
-    .hero .divider {
-      width: 48px;
-      height: 2px;
-      background: var(--text);
-      margin: 20px auto;
-    }
+    .hero .line { width: 44px; height: 1px; background: rgba(255, 255, 255, 0.35); margin: 0 auto 24px; }
     .hero p {
-      max-width: 680px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 1.12rem;
+      color: #d4d4d8; font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 300; max-width: 620px; margin: 0 auto;
     }
-    section {
-      padding: 68px 0;
-      border-bottom: 1px solid var(--border);
+
+    section { padding: 96px 0; border-bottom: 1px solid var(--border); }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
     }
     h2 {
-      text-align: center;
-      font-size: clamp(1.7rem, 4vw, 2.4rem);
-      font-weight: 400;
-      margin: 0 0 36px;
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 300;
+      letter-spacing: -0.02em; margin: 0 0 44px; line-height: 1.15;
     }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
-    }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
     }
-    .card h3 {
-      margin: 0 0 12px;
-      font-size: 1.25rem;
-      font-weight: 500;
+    .card:hover { transform: translateY(-4px); background: var(--surface-hover); border-color: rgba(255,255,255,0.16); }
+    .card-media { aspect-ratio: 4 / 3; overflow: hidden; background: #18181b; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .card-body { padding: 24px; }
+    .card-num { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.12em; margin-bottom: 10px; }
+    .card h3 { font-size: 1.22rem; font-weight: 400; margin: 0 0 12px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .two-col h3 { font-size: 1.22rem; font-weight: 400; margin: 0 0 16px; }
+    .two-col p { color: var(--muted); margin: 0; }
+
+    .minimal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    .minimal-list li {
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+      color: #d4d4d8; display: flex; align-items: center; gap: 14px; font-size: 0.95rem;
     }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-    }
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-    @media (max-width: 768px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-    .list {
-      margin: 16px 0 0;
-      padding-left: 20px;
-      color: var(--muted);
-    }
-    .list li { margin-bottom: 8px; }
+    .minimal-list li::before { content: ""; width: 6px; height: 1px; background: var(--accent); flex-shrink: 0; }
+
+    .about-lead { max-width: 760px; color: var(--muted); font-size: 1.02rem; margin-bottom: 44px; }
+    .about-lead p { margin: 0 0 18px; }
+    .about-lead p:last-child { margin-bottom: 0; }
+
     .values-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 26px; border-top: 1px solid var(--border); padding-top: 38px;
     }
-    .value-item {
-      padding: 22px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .value-item .value-num { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 10px; }
+    .value-item h3 { font-size: 1.12rem; font-weight: 400; margin: 0 0 10px; }
+    .value-item p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    .alpinism-photo {
+      border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); background: #141417; min-height: 280px;
     }
-    .value-item h3 {
-      margin: 0 0 10px;
-      font-size: 1.18rem;
-      font-weight: 500;
+    .alpinism-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .tag {
+      font-size: 0.8rem; padding: 6px 12px;
+      border: 1px solid var(--border); border-radius: 999px; color: var(--muted);
     }
-    .value-item p {
-      margin: 0;
-      color: var(--muted);
+
+    .contact { text-align: center; padding: 104px 0; }
+    .contact p { color: var(--muted); margin: 0 0 18px; }
+    .email-link {
+      display: inline-block; font-size: clamp(1.35rem, 3.5vw, 2.1rem);
+      font-weight: 300; color: var(--text); text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 4px;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .about-text p {
-      color: var(--muted);
-      margin-top: 0;
-      margin-bottom: 16px;
-    }
-    .photo-box {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px dashed #334155;
-      border-radius: 16px;
-      min-height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      text-align: center;
-      padding: 20px;
-      font-size: 0.95rem;
-    }
-    .contact {
-      text-align: center;
-    }
-    .contact a.email {
-      display: inline-block;
-      margin-top: 12px;
-      font-size: 1.3rem;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    footer {
-      padding: 32px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .email-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    footer { padding: 32px 0; color: #71717a; font-size: 0.85rem; text-align: center; }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      section { padding: 68px 0; }
+      .two-col { grid-template-columns: 1fr; gap: 32px; }
+      .hero { min-height: 76vh; padding: 72px 0; }
     }
   </style>
 </head>
@@ -205,10 +171,10 @@
 
   <header>
     <div class="container header-inner">
-      <a href="#" class="brand">VYSOKIE HORIZONTY</a>
+      <a href="#" class="brand">Vysokie Horizonty</a>
       <nav>
         <a href="#services" data-ru="Услуги" data-en="Services">Услуги</a>
-        <a href="#repair" data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</a>
+        <a href="#repair" data-ru="Ремонт" data-en="Repair">Ремонт</a>
         <a href="#about" data-ru="О нас" data-en="About">О нас</a>
         <a href="#contact" data-ru="Контакты" data-en="Contacts">Контакты</a>
       </nav>
@@ -217,14 +183,16 @@
   </header>
 
   <section class="hero">
+    <img class="hero-bg" data-role="hero" alt="Vysokie Horizonty">
     <div class="container">
-      <h1 data-ru="Vysokie Horizonty — промышленный альпинизм и фасадные работы"
-          data-en="Vysokie Horizonty — Industrial Alpinism & Facade Works">
-        Vysokie Horizonty — промышленный альпинизм и фасадные работы
+      <span class="eyebrow" data-ru="Минск, Беларусь" data-en="Minsk, Belarus">Минск, Беларусь</span>
+      <h1 data-ru="Промышленный альпинизм и фасадные работы"
+          data-en="Industrial Alpinism & Facade Works">
+        Промышленный альпинизм и фасадные работы
       </h1>
-      <div class="divider"></div>
+      <div class="line"></div>
       <p data-ru="Работаем с автовышек и методом промышленного альпинизма. Используем профессиональную технику для безопасного и оперативного выполнения фасадных работ на высоте."
-         data-en="We work from aerial lifts and via industrial alpinism. We use professional equipment for safe and efficient high-rise facade work.">
+         data-en="We work from aerial lifts and via industrial alpinism. Professional equipment for safe and efficient high-rise facade work.">
         Работаем с автовышек и методом промышленного альпинизма. Используем профессиональную технику для безопасного и оперативного выполнения фасадных работ на высоте.
       </p>
     </div>
@@ -232,52 +200,74 @@
 
   <section id="services">
     <div class="container">
+      <div class="section-label">01 — <span data-ru="Услуги" data-en="Services">Услуги</span></div>
       <h2 data-ru="Наши главные услуги" data-en="Our Main Services">Наши главные услуги</h2>
       <div class="services-grid">
-        <div class="card">
-          <h3 data-ru="Монтаж отливов" data-en="Drip Edge & Sill Installation">Монтаж отливов</h3>
-          <p data-ru="Делаем аккуратные и прочные отливы, чтобы вода отводилась от фасада, а стены оставались сухими. Работаем быстро и безопасно с применением промышленного альпинизма."
-             data-en="We install neat and durable drip edges so water drains away from the facade and walls stay dry. Fast and safe work using industrial alpinism.">
-            Делаем аккуратные и прочные отливы, чтобы вода отводилась от фасада, а стены оставались сухими. Работаем быстро и безопасно с применением промышленного альпинизма.
-          </p>
-        </div>
-        <div class="card">
-          <h3 data-ru="Утепление фасадов" data-en="Facade Insulation">Утепление фасадов</h3>
-          <p data-ru="Утепляем фасады так, чтобы в доме стало теплее, а счета за отопление ниже. Подбираем материалы по задаче и аккуратно выполняем монтаж."
-             data-en="We insulate facades to make buildings warmer and reduce heating bills. We select materials for each task and perform precise installation.">
-            Утепляем фасады так, чтобы в доме стало теплее, а счета за отопление ниже. Подбираем материалы по задаче и аккуратно выполняем монтаж.
-          </p>
-        </div>
-        <div class="card">
-          <h3 data-ru="Герметизация швов" data-en="Joint & Seam Sealing">Герметизация швов</h3>
-          <p data-ru="Герметизируем швы и стыки, чтобы исключить протечки и сквозняки. Используем проверенные материалы для долгой службы фасада."
-             data-en="We seal seams and joints to prevent leaks and drafts, using proven materials for long-lasting facade protection.">
-            Герметизируем швы и стыки, чтобы исключить протечки и сквозняки. Используем проверенные материалы для долгой службы фасада.
-          </p>
-        </div>
+        <article class="card">
+          <div class="card-media">
+            <img data-role="otliv" alt="Монтаж отливов">
+          </div>
+          <div class="card-body">
+            <div class="card-num">01</div>
+            <h3 data-ru="Монтаж отливов" data-en="Drip Edge Installation">Монтаж отливов</h3>
+            <p data-ru="Делаем аккуратные и прочные отливы, чтобы вода отводилась от фасада, а стены оставались сухими. Работаем быстро и безопасно с применением промышленного альпинизма."
+               data-en="Neat and durable drip edges so water drains away from the facade and walls stay dry. Fast and safe work using industrial alpinism.">
+              Делаем аккуратные и прочные отливы, чтобы вода отводилась от фасада, а стены оставались сухими. Работаем быстро и безопасно с применением промышленного альпинизма.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img data-role="uteplenie" alt="Утепление фасадов">
+          </div>
+          <div class="card-body">
+            <div class="card-num">02</div>
+            <h3 data-ru="Утепление фасадов" data-en="Facade Insulation">Утепление фасадов</h3>
+            <p data-ru="Утепляем фасады так, чтобы в доме стало теплее, а счета за отопление ниже. Подбираем материалы по задаче и аккуратно выполняем монтаж."
+               data-en="We insulate facades to keep buildings warmer and reduce heating bills. Materials selected for each task with precise installation.">
+              Утепляем фасады так, чтобы в доме стало теплее, а счета за отопление ниже. Подбираем материалы по задаче и аккуратно выполняем монтаж.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <img data-role="shvy" alt="Герметизация швов">
+          </div>
+          <div class="card-body">
+            <div class="card-num">03</div>
+            <h3 data-ru="Герметизация швов" data-en="Seam Sealing">Герметизация швов</h3>
+            <p data-ru="Герметизируем швы и стыки, чтобы исключить протечки и сквозняки. Используем проверенные материалы для долгой службы фасада."
+               data-en="We seal seams and joints to prevent leaks and drafts, using proven materials for long-lasting facade protection.">
+              Герметизируем швы и стыки, чтобы исключить протечки и сквозняки. Используем проверенные материалы для долгой службы фасада.
+            </p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section id="repair">
     <div class="container">
-      <h2 data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</h2>
+      <div class="section-label">02 — <span data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</span></div>
+      <h2 data-ru="Виды ремонта фасада" data-en="Facade Repair Types">Виды ремонта фасада</h2>
       <div class="two-col">
         <div>
-          <h3 data-ru="Виды ремонта фасада" data-en="Types of Facade Repair">Виды ремонта фасада</h3>
+          <h3 data-ru="Комплексный подход" data-en="Comprehensive Approach">Комплексный подход</h3>
           <p data-ru="Фасадные работы промышленными альпинистами — комплекс мер для улучшения характеристик, защитных и теплосберегающих свойств. Перед высотными фасадными работами монтажники смотрят на состояние элементов постройки, дают рекомендации и подбирают способ реставрации."
-             data-en="Facade works by industrial climbers are a set of measures to improve protective and thermal properties. Before starting high-rise work, our technicians inspect the building elements, give recommendations, and choose the best restoration method.">
+             data-en="Facade works by industrial climbers improve protective and thermal properties. Before starting high-rise work, we inspect the building, give recommendations, and choose the best restoration method.">
             Фасадные работы промышленными альпинистами — комплекс мер для улучшения характеристик, защитных и теплосберегающих свойств. Перед высотными фасадными работами монтажники смотрят на состояние элементов постройки, дают рекомендации и подбирают способ реставрации.
           </p>
         </div>
         <div>
-          <h3 data-ru="Виды работ по фасадной части" data-en="Facade Work Types">Виды работ по фасадной части</h3>
-          <ul class="list">
-            <li data-ru="мойка от загрязнений" data-en="dirt and grime washing">мойка от загрязнений</li>
-            <li data-ru="грунтование поверхности" data-en="surface priming">грунтование поверхности</li>
-            <li data-ru="оштукатуривание" data-en="plastering">оштукатуривание</li>
-            <li data-ru="армирование стеклосеткой" data-en="fiberglass mesh reinforcement">армирование стеклосеткой</li>
-            <li data-ru="нанесение защитно-декоративной штукатурки" data-en="application of protective and decorative plaster">нанесение защитно-декоративной штукатурки</li>
+          <h3 data-ru="Что мы выполняем" data-en="What We Do">Что мы выполняем</h3>
+          <ul class="minimal-list">
+            <li data-ru="Мойка от загрязнений" data-en="Dirt and grime washing">Мойка от загрязнений</li>
+            <li data-ru="Грунтование поверхности" data-en="Surface priming">Грунтование поверхности</li>
+            <li data-ru="Оштукатуривание" data-en="Plastering">Оштукатуривание</li>
+            <li data-ru="Армирование стеклосеткой" data-en="Fiberglass mesh reinforcement">Армирование стеклосеткой</li>
+            <li data-ru="Защитно-декоративная штукатурка" data-en="Protective and decorative plaster">Защитно-декоративная штукатурка</li>
           </ul>
         </div>
       </div>
@@ -286,40 +276,45 @@
 
   <section id="about">
     <div class="container">
-      <h2 data-ru="О нас" data-en="About Us">О нас</h2>
-      <div class="about-text">
-        <p data-ru="Мы — Vysokie Horizonty. Мы работаем в промышленном альпинизме и делаем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надежно служить долгие годы."
-           data-en="We are Vysokie Horizonty. We specialize in industrial alpinism and provide a full range of facade works: drip edge installation, insulation, seam sealing, and more. We focus on results that last for years.">
-          Мы — Vysokie Horizonty. Мы работаем в промышленном альпинизме и делаем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надежно служить долгие годы.
+      <div class="section-label">03 — <span data-ru="О нас" data-en="About">О нас</span></div>
+      <h2 data-ru="Кто мы" data-en="Who We Are">Кто мы</h2>
+      <div class="about-lead">
+        <p data-ru="Мы — Vysokie Horizonty. Работаем в промышленном альпинизме и выполняем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надёжно служить долгие годы."
+           data-en="We are Vysokie Horizonty. We specialize in industrial alpinism and provide a full range of facade works: drip edges, insulation, seam sealing, and more. We focus on results that last for years.">
+          Мы — Vysokie Horizonty. Работаем в промышленном альпинизме и выполняем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надёжно служить долгие годы.
         </p>
-        <p data-ru="Наши ценности просты: безопасность, честность и внимание к деталям. Мы ставим безопасность на первое место, используем качественные материалы и современное оборудование. С нами вы получаете аккуратную работу, соблюдение сроков и уважительное отношение к вашему имуществу."
-           data-en="Our values are simple: safety, honesty, and attention to detail. We put safety first and use quality materials and modern equipment. With us, you get neat work, on-time delivery, and respect for your property.">
-          Наши ценности просты: безопасность, честность и внимание к деталям. Мы ставим безопасность на первое место, используем качественные материалы и современное оборудование. С нами вы получаете аккуратную работу, соблюдение сроков и уважительное отношение к вашему имуществу.
+        <p data-ru="Наши ценности просты: безопасность, честность и внимание к деталям. Мы ставим безопасность на первое место, используем качественные материалы и современное оборудование."
+           data-en="Our values are simple: safety, honesty, and attention to detail. Safety comes first, with quality materials and modern equipment.">
+          Наши ценности просты: безопасность, честность и внимание к деталям. Мы ставим безопасность на первое место, используем качественные материалы и современное оборудование.
         </p>
-        <p data-ru="История компании началась с небольшой команды людей, которым нравилась работа на высоте и ответственность за результат. Со временем мы выросли, накопили опыт и стали предлагать полный комплекс фасадных услуг. Мы искренне любим свое дело и готовы помочь вам с любыми задачами по фасаду."
-           data-en="Our company started as a small team of people who loved working at height and taking responsibility for the result. Over time, we grew, gained experience, and began offering a full range of facade services. We genuinely love our work and are ready to help with any facade task.">
-          История компании началась с небольшой команды людей, которым нравилась работа на высоте и ответственность за результат. Со временем мы выросли, накопили опыт и стали предлагать полный комплекс фасадных услуг. Мы искренне любим свое дело и готовы помочь вам с любыми задачами по фасаду.
+        <p data-ru="История компании началась с небольшой команды людей, которым нравилась работа на высоте и ответственность за результат. Со временем мы выросли, накопили опыт и стали предлагать полный комплекс фасадных услуг."
+           data-en="Our company started as a small team who loved working at height and taking responsibility for the result. Over time, we grew, gained experience, and began offering a full range of facade services.">
+          История компании началась с небольшой команды людей, которым нравилась работа на высоте и ответственность за результат. Со временем мы выросли, накопили опыт и стали предлагать полный комплекс фасадных услуг.
         </p>
       </div>
-      <div class="values-grid" style="margin-top: 32px;">
+
+      <div class="values-grid">
         <div class="value-item">
+          <div class="value-num">01</div>
           <h3 data-ru="Опыт" data-en="Experience">Опыт</h3>
           <p data-ru="Работаем на высоте безопасно и аккуратно. За плечами годы проектов и довольных клиентов."
-             data-en="We work at height safely and accurately, backed by years of projects and satisfied clients.">
+             data-en="Safe and accurate work at height, backed by years of projects and satisfied clients.">
             Работаем на высоте безопасно и аккуратно. За плечами годы проектов и довольных клиентов.
           </p>
         </div>
         <div class="value-item">
+          <div class="value-num">02</div>
           <h3 data-ru="Качество" data-en="Quality">Качество</h3>
           <p data-ru="Используем проверенные материалы и современные методы. Гарантируем долговечный результат."
-             data-en="We use proven materials and modern methods. We guarantee long-lasting results.">
+             data-en="Proven materials and modern methods with guaranteed long-lasting results.">
             Используем проверенные материалы и современные методы. Гарантируем долговечный результат.
           </p>
         </div>
         <div class="value-item">
+          <div class="value-num">03</div>
           <h3 data-ru="Скорость" data-en="Speed">Скорость</h3>
           <p data-ru="Делаем работу быстро, но без спешки. Соблюдаем сроки и бережно относимся к вашему имуществу."
-             data-en="We work quickly without rushing. We meet deadlines and treat your property with care.">
+             data-en="Fast work without rushing. We meet deadlines and treat your property with care.">
             Делаем работу быстро, но без спешки. Соблюдаем сроки и бережно относимся к вашему имуществу.
           </p>
         </div>
@@ -328,42 +323,124 @@
   </section>
 
   <section>
-    <div class="container two-col">
-      <div>
-        <h2 style="text-align:left;" data-ru="Промышленный альпинизм" data-en="Industrial Alpinism">Промышленный альпинизм</h2>
-        <p data-ru="Часто при строительстве, ремонте, благоустройстве требуются альпинисты. Промышленный альпинизм и высота — неразделимые понятия. Там, где нельзя поставить неповоротливую автовышку, нужны альпинисты. Промышленный альпинизм — это многопрофильные мастера. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги. Отточенному мастерству команды «Vysokie Horizonty» доверяют многие крупные и передовые компании."
-           data-en="Industrial climbers are often required in construction, renovation, and landscaping. Where it is impossible to position a bulky aerial lift, climbers are essential. Industrial alpinists are multi-skilled specialists performing installation, construction, repair, painting, and cleaning services. Many large and leading companies trust the craftsmanship of the Vysokie Horizonty team.">
-          Часто при строительстве, ремонте, благоустройстве требуются альпинисты. Промышленный альпинизм и высота — неразделимые понятия. Там, где нельзя поставить неповоротливую автовышку, нужны альпинисты. Промышленный альпинизм — это многопрофильные мастера. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги. Отточенному мастерству команды «Vysokie Horizonty» доверяют многие крупные и передовые компании.
-        </p>
-        <p data-ru="Работаем с любыми объектами. Используем автовышки Genie (включая Genie Z-60/34) и Sinoboom."
-           data-en="We work with all types of facilities. We use Genie (including Genie Z-60/34) and Sinoboom aerial lifts.">
-          Работаем с любыми объектами. Используем автовышки Genie (включая Genie Z-60/34) и Sinoboom.
-        </p>
-      </div>
-      <div class="photo-box" data-ru="Здесь будет ваше фото с автовышкой" data-en="Place your aerial lift photo here">
-        Здесь будет ваше фото с автовышкой
+    <div class="container">
+      <div class="section-label">04 — <span data-ru="Технологии" data-en="Equipment">Технологии</span></div>
+      <div class="two-col">
+        <div>
+          <h2 style="margin-bottom: 24px;" data-ru="Промышленный альпинизм" data-en="Industrial Alpinism">Промышленный альпинизм</h2>
+          <p data-ru="Часто при строительстве, ремонте и благоустройстве требуются альпинисты. Там, где нельзя поставить неповоротливую автовышку, нужны промышленные альпинисты. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги."
+             data-en="Industrial climbers are often required in construction, renovation, and landscaping. Where a bulky aerial lift cannot reach, industrial climbers are essential for installation, repair, painting, and cleaning services.">
+            Часто при строительстве, ремонте и благоустройстве требуются альпинисты. Там, где нельзя поставить неповоротливую автовышку, нужны промышленные альпинисты. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги.
+          </p>
+          <p style="margin-top: 16px;" data-ru="Отточенному мастерству команды «Vysokie Horizonty» доверяют крупные и передовые компании. Работаем с любыми объектами."
+             data-en="Leading companies trust the craftsmanship of Vysokie Horizonty. We work with all types of facilities.">
+            Отточенному мастерству команды «Vysokie Horizonty» доверяют крупные и передовые компании. Работаем с любыми объектами.
+          </p>
+          <div class="tags">
+            <span class="tag">Genie Z-60/34</span>
+            <span class="tag">Sinoboom</span>
+            <span class="tag" data-ru="Верёвочный доступ" data-en="Rope Access">Верёвочный доступ</span>
+          </div>
+        </div>
+        <div class="alpinism-photo">
+          <img data-role="lift" alt="Автовышка Genie Z-60/34">
+        </div>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="container">
-      <h2 data-ru="Контакты" data-en="Contacts">Контакты</h2>
+      <div class="section-label">05 — <span data-ru="Контакты" data-en="Contacts">Контакты</span></div>
       <p data-ru="Минск, Беларусь · Максим и Ян" data-en="Minsk, Belarus · Maxim and Yan">Минск, Беларусь · Максим и Ян</p>
-      <a class="email" href="mailto:mkulikau@mail.ru">mkulikau@mail.ru</a>
+      <a class="email-link" href="mailto:mkulikau@mail.ru">mkulikau@mail.ru</a>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <span data-ru="© Vysokie Horizonty — промышленный альпинизм и фасадные работы, Минск."
-            data-en="© Vysokie Horizonty — Industrial Alpinism & Facade Works, Minsk.">
-        © Vysokie Horizonty — промышленный альпинизм и фасадные работы, Минск.
+      <span data-ru="© Vysokie Horizonty — промышленный альпинизм и фасадные работы"
+            data-en="© Vysokie Horizonty — Industrial Alpinism & Facade Works">
+        © Vysokie Horizonty — промышленный альпинизм и фасадные работы
       </span>
     </div>
   </footer>
 
   <script>
+    async function initPhotos() {
+      const imgs = document.querySelectorAll('img[data-role]');
+      const assigned = {};
+
+      async function tryLoad(role, filename) {
+        return new Promise(resolve => {
+          const test = new Image();
+          test.onload = () => { assigned[role] = filename; resolve(true); };
+          test.onerror = () => resolve(false);
+          test.src = filename;
+        });
+      }
+
+      // Сначала проверяем стандартные имена и IMG_4599.jpeg для главной
+      const preferred = {
+        hero: ['hero.jpg', 'hero.jpeg', 'hero.png', 'IMG_4599.jpeg', 'IMG_4599.jpg'],
+        otliv: ['otliv.jpg', 'otliv.jpeg', 'otliv.png'],
+        uteplenie: ['uteplenie.jpg', 'uteplenie.jpeg', 'uteplenie.png'],
+        shvy: ['shvy.jpg', 'shvy.jpeg', 'shvy.png'],
+        lift: ['lift.jpg', 'lift.jpeg', 'lift.png']
+      };
+
+      for (const role in preferred) {
+        for (const name of preferred[role]) {
+          if (await tryLoad(role, name)) break;
+        }
+      }
+
+      // Подтягиваем все фото из репозитория (включая UUID-имена)
+      try {
+        const res = await fetch('https://api.github.com/repos/banksym/banksym.github.io/contents/?ref=main');
+        if (res.ok) {
+          const data = await res.json();
+          const imageFiles = data
+            .filter(item => item.type === 'file' && /\.(jpe?g|png|webp)$/i.test(item.name))
+            .map(item => item.name);
+
+          const used = new Set(Object.values(assigned));
+          const roles = ['hero', 'otliv', 'uteplenie', 'shvy', 'lift'];
+
+          // Если главное фото ещё не найдено — берём IMG_4599 или первое фото
+          if (!assigned.hero) {
+            const img4599 = imageFiles.find(f => /4599/i.test(f) && !used.has(f));
+            if (img4599) {
+              assigned.hero = img4599;
+              used.add(img4599);
+            }
+          }
+
+          // Остальные фото распределяем по свободным слотам
+          for (const role of roles) {
+            if (!assigned[role] && imageFiles.length > 0) {
+              const next = imageFiles.find(f => !used.has(f));
+              if (next) {
+                assigned[role] = next;
+                used.add(next);
+              }
+            }
+          }
+        }
+      } catch (e) {}
+
+      imgs.forEach(img => {
+        const role = img.getAttribute('data-role');
+        if (assigned[role]) {
+          img.src = assigned[role];
+        } else {
+          img.style.display = 'none';
+        }
+      });
+    }
+
+    initPhotos();
+
     const btn = document.getElementById('langToggle');
     let currentLang = localStorage.getItem('lang') || 'ru';
     function setLang(lang) {
