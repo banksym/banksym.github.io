@@ -3,34 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#09090b">
-  <title>Vysokie Horizonty — Промышленный альпинизм и фасадные работы</title>
-  <meta name="description" content="Vysokie Horizonty — промышленный альпинизм и фасадные работы в Минске. Монтаж отливов, утепление фасадов, герметизация швов, ремонт фасадов. Автовышки Sinoboom и Genie.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Vysokie Horizonty — Мокрый фасад, покраска и высотные работы по всей Беларуси</title>
+  <meta name="description" content="Vysokie Horizonty — Максим и Ян. Мокрый фасад, покраска с верёвок и аппаратом, промышленный альпинизм. 80% работ выполняем с автовышек Sinoboom и Genie по всей Беларуси.">
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #111113;
-      --surface-hover: #17171a;
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface-2: #151515;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #fafafa;
-      --muted: #a1a1aa;
-      --accent: #d4f7dc;
-      --accent-dark: #052e16;
-      --radius: 18px;
-      --container: 1180px;
-      --gutter: clamp(16px, 4vw, 32px);
-      --section-y: clamp(56px, 9vw, 104px);
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+      --accent: #c8d6c0;
+      --accent-dark: #141a12;
+      --container: 1220px;
+      --gutter: clamp(16px, 4vw, 40px);
+      --section-y: clamp(64px, 9vw, 112px);
     }
-
     * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
@@ -39,825 +31,278 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      overflow-x: clip;
-      min-height: 100%;
     }
-
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    a, button {
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    img { max-width: 100%; height: auto; display: block; }
+    a, button { -webkit-tap-highlight-color: transparent; }
     .container {
-      width: 100%;
-      max-width: var(--container);
-      margin: 0 auto;
-      padding-left: var(--gutter);
-      padding-right: var(--gutter);
+      width: 100%; max-width: var(--container); margin: 0 auto;
+      padding-left: var(--gutter); padding-right: var(--gutter);
     }
 
-    /* ================= HEADER ================= */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 200;
-      background: rgba(9, 9, 11, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
     }
-
     .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 68px;
-      gap: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 68px; gap: 14px;
     }
-
     .brand {
-      font-size: clamp(0.84rem, 2.4vw, 0.96rem);
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-decoration: none;
-      white-space: nowrap;
+      font-size: clamp(0.82rem, 2.2vw, 0.95rem); font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text); text-decoration: none; white-space: nowrap;
     }
-
-    nav.desktop-nav {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-    }
-
+    nav.desktop-nav { display: flex; align-items: center; gap: 26px; }
     nav.desktop-nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s ease;
+      color: var(--muted); text-decoration: none; font-size: 0.86rem; transition: color 0.2s ease;
     }
-
     nav.desktop-nav a:hover { color: var(--text); }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 10px; }
     .lang-btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      min-height: 36px;
+      background: transparent; color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.08em; cursor: pointer; transition: all 0.2s ease; min-height: 36px;
     }
-
-    .lang-btn:hover {
-      background: var(--accent);
-      color: var(--accent-dark);
-      border-color: var(--accent);
-    }
-
+    .lang-btn:hover { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
     .menu-btn {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: transparent;
-      color: var(--text);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
+      display: none; width: 40px; height: 40px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: transparent; color: var(--text);
+      align-items: center; justify-content: center; cursor: pointer; padding: 0;
     }
-
-    .menu-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      fill: none;
-    }
-
+    .menu-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.6; fill: none; }
     .mobile-nav {
-      display: none;
-      border-top: 1px solid var(--border);
-      background: rgba(11, 11, 13, 0.98);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      display: none; border-top: 1px solid var(--border);
+      background: rgba(10, 10, 10, 0.98); backdrop-filter: blur(16px);
     }
-
     .mobile-nav.open { display: block; }
-
-    .mobile-nav-inner {
-      display: flex;
-      flex-direction: column;
-      padding: 10px 0 18px;
-    }
-
+    .mobile-nav-inner { display: flex; flex-direction: column; padding: 10px 0 18px; }
     .mobile-nav a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-size: 1rem;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
     }
-
     .mobile-nav a:last-child { border-bottom: none; }
 
-    /* ================= HERO ================= */
     .hero {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: clamp(64px, 11vh, 104px) 0;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at top, #18181b 0%, #09090b 75%);
+      position: relative; min-height: 100vh; min-height: 100svh;
+      display: flex; align-items: flex-end;
+      padding: clamp(90px, 14vh, 140px) 0 clamp(56px, 8vh, 88px);
+      overflow: hidden; border-bottom: 1px solid var(--border); background: #0d0d0d;
     }
-
-    .hero-slides {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-    }
-
+    .hero-slides { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
     .hero-slide {
-      position: absolute;
-      inset: -6%;
-      width: 112%;
-      height: 112%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; opacity: 0;
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .hero-slide.active {
-      opacity: 0.45;
-      transform: scale(1);
-    }
-
+    .hero-slide.active { opacity: 0.52; }
     .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(9,9,11,0.28) 0%, rgba(9,9,11,0.94) 84%);
-      z-index: 1;
-      pointer-events: none;
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.96) 0%, rgba(10,10,10,0.45) 58%, rgba(10,10,10,0.62) 100%);
+      z-index: 1; pointer-events: none;
     }
-
-    .hero .container {
-      position: relative;
-      z-index: 2;
-      max-width: 860px;
-    }
-
+    .hero .container { position: relative; z-index: 2; }
+    .hero-inner { max-width: 800px; }
     .eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 18px;
+      display: inline-block; font-size: 0.74rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 18px;
     }
-
     .hero h1 {
-      font-size: clamp(1.95rem, 6.5vw, 4.15rem);
-      line-height: 1.08;
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      margin: 0 0 22px;
-      overflow-wrap: break-word;
+      font-size: clamp(2.1rem, 6.4vw, 4.3rem); line-height: 1.06;
+      font-weight: 300; letter-spacing: -0.03em; margin: 0 0 22px;
     }
-
-    .hero .line {
-      width: 44px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.35);
-      margin: 0 auto 22px;
-    }
-
     .hero p {
-      color: #d4d4d8;
-      font-size: clamp(0.96rem, 2vw, 1.15rem);
-      font-weight: 300;
-      max-width: 640px;
-      margin: 0 auto;
+      color: #d0d0d0; font-size: clamp(0.96rem, 2vw, 1.12rem);
+      font-weight: 300; max-width: 620px; margin: 0 0 28px;
     }
-
-    .hero-socials {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 30px;
-      flex-wrap: wrap;
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 22px; border: 1px solid var(--border-strong);
+      color: var(--text); text-decoration: none; font-size: 0.74rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      transition: all 0.3s ease; background: transparent; min-height: 44px;
     }
+    .btn:hover { background: var(--text); color: #0a0a0a; border-color: var(--text); }
+    .btn-accent { border-color: var(--accent); color: var(--accent); }
+    .btn-accent:hover { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
 
-    .hero-social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #e4e4e7;
-      text-decoration: none;
-      font-size: 0.74rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 10px 16px;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 999px;
-      background: rgba(9,9,11,0.42);
-      backdrop-filter: blur(6px);
-      transition: all 0.25s ease;
-      min-height: 42px;
-    }
-
-    .hero-social-link svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      flex-shrink: 0;
-    }
-
-    .hero-social-link:hover {
-      background: var(--accent);
-      color: var(--accent-dark);
-      border-color: var(--accent);
-    }
-
-    /* ================= SECTIONS ================= */
-    section {
-      padding: var(--section-y) 0;
-      border-bottom: 1px solid var(--border);
-    }
-
+    section { padding: var(--section-y) 0; border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 780px; margin-bottom: clamp(32px, 4.5vw, 52px); }
     .section-label {
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 14px;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 14px;
     }
-
     h2 {
-      font-size: clamp(1.55rem, 4vw, 2.6rem);
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      margin: 0 0 clamp(28px, 4vw, 44px);
-      line-height: 1.15;
+      font-size: clamp(1.65rem, 4.4vw, 2.75rem); font-weight: 300;
+      letter-spacing: -0.03em; margin: 0 0 14px; line-height: 1.12;
     }
+    .section-desc { margin: 0; color: var(--muted); font-size: clamp(0.95rem, 1.6vw, 1.04rem); }
 
-    /* Services */
     .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(18px, 2.4vw, 26px);
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2.2vw, 24px);
     }
-
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease, box-shadow 0.45s ease;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
+      background: var(--surface); border: 1px solid var(--border); overflow: hidden;
+      display: flex; flex-direction: column; transition: background 0.3s ease, border-color 0.3s ease;
     }
+    .card:hover { background: var(--surface-2); border-color: var(--border-strong); }
+    .card-media { aspect-ratio: 16 / 10; overflow: hidden; background: #151515; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .card-body { padding: clamp(20px, 2.4vw, 28px); flex: 1; }
+    .card-num { font-size: 0.72rem; color: var(--accent); letter-spacing: 0.14em; margin-bottom: 10px; }
+    .card h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 400; margin: 0 0 10px; }
+    .card p { margin: 0; color: var(--muted); font-size: clamp(0.9rem, 1.5vw, 0.96rem); }
 
-    .card:hover {
-      transform: translateY(-6px);
-      background: var(--surface-hover);
-      border-color: rgba(255,255,255,0.16);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
     }
+    .step { background: var(--bg); padding: clamp(22px, 3vw, 32px); }
+    .step-num { font-size: 0.74rem; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 12px; }
+    .step h3 { font-size: 1.05rem; font-weight: 400; margin: 0 0 8px; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.93rem; }
 
-    .card-media {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #18181b;
+    .story-grid {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(28px, 4.5vw, 56px); align-items: start;
     }
-
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    .story-text p { color: #cfcfcf; margin: 0 0 16px; font-size: clamp(0.96rem, 1.5vw, 1.04rem); }
+    .story-text p:last-child { margin-bottom: 0; }
+    .story-facts {
+      margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
     }
+    .fact strong { display: block; font-size: 1.15rem; font-weight: 400; color: var(--text); margin-bottom: 4px; }
+    .fact span { color: var(--muted); font-size: 0.88rem; }
+    .story-photo { border: 1px solid var(--border); overflow: hidden; background: #141414; }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 4.6; }
 
-    .card:hover .card-media img { transform: scale(1.07); }
-
-    .card-body {
-      padding: clamp(18px, 2.2vw, 24px);
-      flex: 1;
+    .coop-box {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      padding: clamp(28px, 4.5vw, 52px);
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(24px, 4vw, 48px); align-items: center;
     }
-
-    .card-num {
-      font-size: 0.75rem;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-      margin-bottom: 10px;
+    .coop-box h2 { margin-bottom: 14px; }
+    .coop-box p { margin: 0; color: #cfcfcf; }
+    .coop-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .coop-email {
+      font-size: clamp(1.15rem, 2.6vw, 1.6rem); font-weight: 300;
+      color: var(--text); text-decoration: none;
+      border-bottom: 1px solid var(--border-strong); padding-bottom: 4px;
     }
+    .coop-email:hover { color: var(--accent); border-color: var(--accent); }
 
-    .card h3 {
-      font-size: clamp(1.08rem, 2vw, 1.22rem);
-      font-weight: 400;
-      margin: 0 0 10px;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(0.9rem, 1.5vw, 0.95rem);
-    }
-
-    /* Two columns */
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(28px, 4.5vw, 52px);
-      align-items: start;
-    }
-
-    .two-col h3 {
-      font-size: clamp(1.08rem, 2vw, 1.22rem);
-      font-weight: 400;
-      margin: 0 0 14px;
-    }
-
-    .two-col p { color: var(--muted); margin: 0; }
-
-    .minimal-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .minimal-list li {
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-      color: #d4d4d8;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: clamp(0.9rem, 1.5vw, 0.96rem);
-    }
-
-    .minimal-list li::before {
-      content: "";
-      width: 6px;
-      height: 1px;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .about-lead {
-      max-width: 780px;
-      color: var(--muted);
-      font-size: clamp(0.96rem, 1.6vw, 1.03rem);
-      margin-bottom: clamp(30px, 4vw, 44px);
-    }
-
-    .about-lead p { margin: 0 0 16px; }
-    .about-lead p:last-child { margin-bottom: 0; }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(18px, 2.4vw, 26px);
-      border-top: 1px solid var(--border);
-      padding-top: clamp(26px, 3.5vw, 38px);
-    }
-
-    .value-item .value-num {
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .value-item h3 {
-      font-size: clamp(1.02rem, 1.8vw, 1.12rem);
-      font-weight: 400;
-      margin: 0 0 10px;
-    }
-
-    .value-item p {
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(0.88rem, 1.4vw, 0.93rem);
-    }
-
-    .alpinism-photo {
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #141417;
-      min-height: 260px;
-    }
-
-    .alpinism-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      aspect-ratio: 4 / 5;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .alpinism-photo:hover img { transform: scale(1.04); }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 22px;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--muted);
-    }
-
-    /* ================= MASSIMO DUTTI FOOTER ================= */
     .md-footer {
-      background: #0b0b0d;
-      border-top: 1px solid var(--border-strong);
-      padding: clamp(64px, 9vw, 104px) 0 clamp(24px, 4vw, 36px);
-      position: relative;
-      overflow: hidden;
+      background: #0d0d0d; border-top: 1px solid var(--border-strong);
+      padding: clamp(60px, 8vw, 96px) 0 clamp(24px, 4vw, 36px);
     }
-
     .md-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: clamp(28px, 5vw, 56px);
-      padding-bottom: clamp(40px, 6vw, 72px);
-      border-bottom: 1px solid var(--border);
-      align-items: end;
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: clamp(26px, 4.5vw, 52px);
+      padding-bottom: clamp(36px, 5.5vw, 64px);
+      border-bottom: 1px solid var(--border); align-items: end;
     }
-
-    .md-kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .md-title {
-      font-size: clamp(1.4rem, 3.8vw, 2.75rem);
-      font-weight: 300;
-      line-height: 1.15;
-      letter-spacing: 0.02em;
-      margin: 0 0 18px;
-      text-transform: uppercase;
-      overflow-wrap: break-word;
-    }
-
-    .md-sub {
-      color: var(--muted);
-      max-width: 540px;
-      font-size: clamp(0.92rem, 1.5vw, 0.98rem);
-      font-weight: 300;
-      margin: 0;
-    }
-
-    .md-cta-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .md-email-big {
-      font-size: clamp(1.05rem, 2.6vw, 1.85rem);
-      font-weight: 300;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid rgba(255,255,255,0.28);
-      padding-bottom: 5px;
-      transition: color 0.3s ease, border-color 0.3s ease;
-      overflow-wrap: anywhere;
-    }
-
-    .md-email-big:hover { color: var(--accent); border-color: var(--accent); }
-
-    .md-cta-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
+    .md-kicker { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .md-title { font-size: clamp(1.4rem, 3.6vw, 2.5rem); font-weight: 300; line-height: 1.15; letter-spacing: 0.02em; margin: 0 0 16px; text-transform: uppercase; }
+    .md-sub { color: var(--muted); max-width: 520px; font-size: clamp(0.92rem, 1.5vw, 0.98rem); font-weight: 300; margin: 0; }
+    .md-cta-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .md-cta-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .md-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 11px 18px;
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      transition: all 0.3s ease;
-      background: transparent;
-      min-height: 42px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 11px 18px; border: 1px solid var(--border-strong);
+      color: var(--text); text-decoration: none; font-size: 0.72rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      transition: all 0.3s ease; background: transparent; min-height: 42px;
     }
-
-    .md-btn svg {
-      width: 14px;
-      height: 14px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      flex-shrink: 0;
-    }
-
-    .md-btn:hover {
-      background: var(--text);
-      color: #09090b;
-      border-color: var(--text);
-    }
-
-    .md-btn-accent {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .md-btn-accent:hover {
-      background: var(--accent);
-      color: var(--accent-dark);
-      border-color: var(--accent);
-    }
+    .md-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.6; flex-shrink: 0; }
+    .md-btn:hover { background: var(--text); color: #0a0a0a; border-color: var(--text); }
+    .md-btn-accent { border-color: var(--accent); color: var(--accent); }
+    .md-btn-accent:hover { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
 
     .md-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(22px, 3vw, 36px);
-      padding: clamp(40px, 6vw, 64px) 0 clamp(44px, 6.5vw, 72px);
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 34px);
+      padding: clamp(36px, 5.5vw, 60px) 0 clamp(40px, 6vw, 68px);
       border-bottom: 1px solid var(--border);
     }
-
-    .md-col h4 {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 16px;
-    }
-
-    .md-col p, .md-col li, .md-col a {
-      font-size: clamp(0.86rem, 1.4vw, 0.92rem);
-      color: #d4d4d8;
-      font-weight: 300;
-      line-height: 1.7;
-      overflow-wrap: break-word;
-    }
-
-    .md-col p { margin: 0 0 9px; }
+    .md-col h4 { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+    .md-col p, .md-col li, .md-col a { font-size: clamp(0.86rem, 1.4vw, 0.92rem); color: #c8c8c8; font-weight: 300; line-height: 1.7; }
+    .md-col p { margin: 0 0 8px; }
     .md-col ul { list-style: none; margin: 0; padding: 0; }
-    .md-col ul li { margin-bottom: 7px; }
+    .md-col ul li { margin-bottom: 6px; }
     .md-col a { text-decoration: none; transition: color 0.2s ease; }
     .md-col a:hover { color: var(--accent); }
-
-    .md-socials {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    .md-socials { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .md-socials a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.74rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text);
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-      width: 100%;
-      max-width: 220px;
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text); padding: 9px 0; border-bottom: 1px solid var(--border);
+      width: 100%; max-width: 220px;
       transition: color 0.2s ease, border-color 0.2s ease, padding-left 0.25s ease;
     }
-
-    .md-socials a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      padding-left: 6px;
-    }
-
-    .md-social-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .md-social-left svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      flex-shrink: 0;
-    }
-
+    .md-socials a:hover { color: var(--accent); border-color: var(--accent); padding-left: 6px; }
+    .md-social-left { display: inline-flex; align-items: center; gap: 10px; }
+    .md-social-left svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; flex-shrink: 0; }
     .md-watermark {
-      padding: clamp(18px, 3vw, 28px) 0 clamp(22px, 3.5vw, 34px);
-      text-align: center;
-      user-select: none;
-      pointer-events: none;
-      overflow: hidden;
+      padding: clamp(18px, 3vw, 26px) 0 clamp(22px, 3.5vw, 32px);
+      text-align: center; user-select: none; pointer-events: none; overflow: hidden;
     }
-
     .md-watermark span {
-      display: block;
-      font-size: clamp(1.45rem, 10.8vw, 8.5rem);
-      line-height: 0.95;
-      font-weight: 200;
-      letter-spacing: clamp(0.04em, 1.2vw, 0.16em);
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.07);
-      white-space: nowrap;
+      display: block; font-size: clamp(1.4rem, 10.5vw, 8.2rem); line-height: 0.95;
+      font-weight: 200; letter-spacing: clamp(0.04em, 1.2vw, 0.16em);
+      text-transform: uppercase; color: rgba(255, 255, 255, 0.06); white-space: nowrap;
     }
-
     .md-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px 22px;
-      flex-wrap: wrap;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #71717a;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px 22px; flex-wrap: wrap; padding-top: 20px;
+      border-top: 1px solid var(--border); font-size: 0.72rem;
+      letter-spacing: 0.12em; text-transform: uppercase; color: #6a6a6a;
     }
-
-    .md-bottom-links {
-      display: flex;
-      gap: 16px 20px;
-      flex-wrap: wrap;
-    }
-
-    .md-bottom a {
-      color: #71717a;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
+    .md-bottom-links { display: flex; gap: 16px 20px; flex-wrap: wrap; }
+    .md-bottom a { color: #6a6a6a; text-decoration: none; transition: color 0.2s ease; }
     .md-bottom a:hover { color: var(--text); }
 
-    /* Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ================= АДАПТИВНОСТЬ ================= */
-
-    /* Большие мониторы */
-    @media (min-width: 1500px) {
-      :root { --container: 1260px; }
-      .hero h1 { font-size: 4.3rem; }
-    }
-
-    /* Ноутбуки и небольшие ПК */
-    @media (max-width: 1180px) {
-      nav.desktop-nav { gap: 18px; }
-      nav.desktop-nav a { font-size: 0.86rem; }
-      .md-grid { gap: 26px; }
-    }
-
-    /* Планшеты (горизонтально) и небольшие ноутбуки */
-    @media (max-width: 1024px) {
-      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .alpinism-photo img { aspect-ratio: 4 / 4.4; }
-    }
-
-    /* Планшеты вертикально + мобильное меню */
+    @media (max-width: 1024px) { .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 880px) {
       nav.desktop-nav { display: none; }
       .menu-btn { display: inline-flex; }
-      .values-grid { grid-template-columns: 1fr; }
-      .two-col { grid-template-columns: 1fr; gap: 30px; }
-      .md-top { grid-template-columns: 1fr; gap: 30px; }
-      .alpinism-photo img { aspect-ratio: 16 / 10; }
+      .story-grid { grid-template-columns: 1fr; gap: 32px; }
+      .coop-box { grid-template-columns: 1fr; }
+      .md-top { grid-template-columns: 1fr; gap: 28px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .story-photo img { aspect-ratio: 16 / 10; }
     }
-
-    /* Телефоны */
     @media (max-width: 600px) {
-      :root { --section-y: 58px; }
       .header-inner { min-height: 62px; }
-      .brand { letter-spacing: 0.11em; }
-
-      .hero {
-        min-height: 92svh;
-        padding: 56px 0 64px;
-      }
-
-      .hero p { font-size: 0.95rem; }
-      .hero-socials { gap: 10px; margin-top: 24px; }
-      .hero-social-link { padding: 9px 14px; font-size: 0.7rem; }
-
+      .hero { min-height: 92svh; padding: 84px 0 56px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
       .services-grid { grid-template-columns: 1fr; }
-      .md-grid { grid-template-columns: 1fr; gap: 26px; padding: 36px 0 42px; }
-
-      .md-cta-buttons {
-        width: 100%;
-        flex-direction: column;
-      }
-
-      .md-btn {
-        width: 100%;
-      }
-
+      .story-facts { grid-template-columns: 1fr; }
+      .md-grid { grid-template-columns: 1fr; gap: 24px; padding: 34px 0 40px; }
+      .md-cta-buttons, .coop-actions { width: 100%; flex-direction: column; }
+      .md-btn { width: 100%; }
       .md-socials a { max-width: 100%; }
-
-      .md-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-
-      .minimal-list li { font-size: 0.9rem; }
+      .md-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
     }
-
-    /* Очень маленькие телефоны (320–380px) */
     @media (max-width: 380px) {
       :root { --gutter: 14px; }
-      .brand { font-size: 0.78rem; letter-spacing: 0.08em; }
-      .lang-btn { padding: 6px 11px; font-size: 0.72rem; }
-      .menu-btn { width: 36px; height: 36px; }
-      .hero h1 { font-size: 1.78rem; }
-      .hero p { font-size: 0.9rem; }
-      .hero-social-link { width: 100%; justify-content: center; }
-      .md-watermark span { font-size: 1.25rem; }
+      .brand { font-size: 0.76rem; letter-spacing: 0.06em; }
+      .hero h1 { font-size: 1.8rem; }
+      .md-watermark span { font-size: 1.18rem; }
     }
-
-    /* Телефоны в горизонтальной ориентации */
-    @media (max-height: 520px) and (orientation: landscape) {
-      .hero {
-        min-height: auto;
-        padding: 56px 0;
-      }
-      .hero h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); }
-      .hero p { font-size: 0.94rem; }
-      .hero-socials { margin-top: 18px; }
-    }
-
-    /* Устройства без наведения (сенсорные) */
     @media (hover: none) {
-      .card:hover { transform: none; box-shadow: none; }
+      .card:hover { background: var(--surface); border-color: var(--border); }
       .card:hover .card-media img { transform: none; }
-      .alpinism-photo:hover img { transform: none; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       .reveal, .hero-slide, .card, .card-media img { transition: none !important; }
       .reveal { opacity: 1; transform: none; }
@@ -869,14 +314,13 @@
   <header>
     <div class="container header-inner">
       <a href="#" class="brand">Vysokie Horizonty</a>
-
       <nav class="desktop-nav">
         <a href="#services" data-ru="Услуги" data-en="Services">Услуги</a>
-        <a href="#repair" data-ru="Ремонт" data-en="Repair">Ремонт</a>
-        <a href="#about" data-ru="О нас" data-en="About">О нас</a>
+        <a href="#process" data-ru="Как работаем" data-en="Process">Как работаем</a>
+        <a href="#story" data-ru="О нас" data-en="About">О нас</a>
+        <a href="#cooperation" data-ru="Сотрудничество" data-en="Cooperation">Сотрудничество</a>
         <a href="#contact" data-ru="Контакты" data-en="Contacts">Контакты</a>
       </nav>
-
       <div class="header-actions">
         <button class="lang-btn" id="langToggle" type="button">EN</button>
         <button class="menu-btn" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false">
@@ -884,12 +328,12 @@
         </button>
       </div>
     </div>
-
     <div class="mobile-nav" id="mobileNav">
       <div class="container mobile-nav-inner">
         <a href="#services" data-ru="Услуги" data-en="Services">Услуги</a>
-        <a href="#repair" data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</a>
-        <a href="#about" data-ru="О нас" data-en="About Us">О нас</a>
+        <a href="#process" data-ru="Как работаем" data-en="Process">Как работаем</a>
+        <a href="#story" data-ru="О нас" data-en="About Us">О нас</a>
+        <a href="#cooperation" data-ru="Сотрудничество" data-en="Cooperation">Сотрудничество</a>
         <a href="#contact" data-ru="Контакты" data-en="Contacts">Контакты</a>
       </div>
     </div>
@@ -897,68 +341,81 @@
 
   <section class="hero" id="hero">
     <div class="hero-slides" id="heroSlides"></div>
-    <div class="container reveal visible">
-      <span class="eyebrow" data-ru="Минск, Беларусь" data-en="Minsk, Belarus">Минск, Беларусь</span>
-      <h1 data-ru="Промышленный альпинизм и фасадные работы"
-          data-en="Industrial Alpinism & Facade Works">
-        Промышленный альпинизм и фасадные работы
-      </h1>
-      <div class="line"></div>
-      <p data-ru="Работаем с автовышек и методом промышленного альпинизма. Используем профессиональную технику для безопасного и оперативного выполнения фасадных работ на высоте."
-         data-en="We work from aerial lifts and via industrial alpinism. Professional equipment for safe and efficient high-rise facade work.">
-        Работаем с автовышек и методом промышленного альпинизма. Используем профессиональную технику для безопасного и оперативного выполнения фасадных работ на высоте.
-      </p>
-
-      <div class="hero-socials">
-        <a class="hero-social-link" href="https://www.instagram.com/vysokie_horizonty/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          <span>Instagram ↗</span>
-        </a>
-        <a class="hero-social-link" href="https://www.tiktok.com/@vysokie_horizonty" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M14 4v10.5a4.5 4.5 0 1 1-3-4.2"/><path d="M14 4c1.2 2.4 3.2 3.8 6 4"/></svg>
-          <span>TikTok ↗</span>
-        </a>
+    <div class="container">
+      <div class="hero-inner reveal visible">
+        <span class="eyebrow" data-ru="Минск · Работаем по всей Беларуси" data-en="Minsk · Working across Belarus">Минск · Работаем по всей Беларуси</span>
+        <h1 data-ru="Мокрый фасад, покраска и высотные работы"
+            data-en="Wet Facade, Painting & High-Rise Works">
+          Мокрый фасад, покраска и высотные работы
+        </h1>
+        <p data-ru="Максим и Ян — промышленные альпинисты. Делаем мокрые фасады, красим с верёвок и аппаратом. 80% работ выполняем с автовышек Sinoboom и Genie. Готовы к новым объектам в сезоне."
+           data-en="Maxim and Yan — industrial climbers. Wet facades, rope painting and airless machine painting. 80% of our work is done from Sinoboom and Genie lifts. Ready for new projects this season.">
+          Максим и Ян — промышленные альпинисты. Делаем мокрые фасады, красим с верёвок и аппаратом. 80% работ выполняем с автовышек Sinoboom и Genie. Готовы к новым объектам в сезоне.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#cooperation" data-ru="Обсудить объект" data-en="Discuss a Project">Обсудить объект</a>
+          <a class="btn" href="#services" data-ru="Наши услуги" data-en="Our Services">Наши услуги</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="services">
     <div class="container">
-      <div class="section-label reveal">01 — <span data-ru="Услуги" data-en="Services">Услуги</span></div>
-      <h2 class="reveal" data-ru="Наши главные услуги" data-en="Our Main Services">Наши главные услуги</h2>
+      <div class="section-head reveal">
+        <div class="section-label">01 — <span data-ru="Услуги" data-en="Services">Услуги</span></div>
+        <h2 data-ru="Что мы делаем" data-en="What We Do">Что мы делаем</h2>
+        <p class="section-desc" data-ru="Специализируемся на мокром фасаде и покраске. В основном работаем с автовышек — это быстрее и безопаснее, а сложные участки закрываем методом промышленного альпинизма."
+           data-en="We specialise in wet facades and painting. Most work is done from aerial lifts — faster and safer — while tricky spots are handled via industrial alpinism.">
+          Специализируемся на мокром фасаде и покраске. В основном работаем с автовышек — это быстрее и безопаснее, а сложные участки закрываем методом промышленного альпинизма.
+        </p>
+      </div>
+
       <div class="services-grid">
         <article class="card reveal">
-          <div class="card-media"><img data-role="otliv" alt="Монтаж отливов"></div>
+          <div class="card-media"><img data-role="wet" alt="Мокрый фасад"></div>
           <div class="card-body">
             <div class="card-num">01</div>
-            <h3 data-ru="Монтаж отливов" data-en="Drip Edge Installation">Монтаж отливов</h3>
-            <p data-ru="Делаем аккуратные и прочные отливы, чтобы вода отводилась от фасада, а стены оставались сухими. Работаем быстро и безопасно с применением промышленного альпинизма."
-               data-en="Neat and durable drip edges so water drains away from the facade and walls stay dry. Fast and safe work using industrial alpinism.">
-              Делаем аккуратные и прочные отливы, чтобы вода отводилась от фасада, а стены оставались сухими. Работаем быстро и безопасно с применением промышленного альпинизма.
+            <h3 data-ru="Мокрый фасад" data-en="Wet Facade">Мокрый фасад</h3>
+            <p data-ru="Полный цикл работ: подготовка стены, утепление, армирование стеклосеткой, штукатурка и финишная отделка. Делаем так, чтобы дом стал теплее и защищённее."
+               data-en="Full cycle: wall prep, insulation, fiberglass mesh reinforcement, plastering and finishing. Built to keep the house warmer and better protected.">
+              Полный цикл работ: подготовка стены, утепление, армирование стеклосеткой, штукатурка и финишная отделка. Делаем так, чтобы дом стал теплее и защищённее.
             </p>
           </div>
         </article>
 
         <article class="card reveal">
-          <div class="card-media"><img data-role="uteplenie" alt="Утепление фасадов"></div>
+          <div class="card-media"><img data-role="rope" alt="Покраска с верёвок"></div>
           <div class="card-body">
             <div class="card-num">02</div>
-            <h3 data-ru="Утепление фасадов" data-en="Facade Insulation">Утепление фасадов</h3>
-            <p data-ru="Утепляем фасады так, чтобы в доме стало теплее, а счета за отопление ниже. Подбираем материалы по задаче и аккуратно выполняем монтаж."
-               data-en="We insulate facades to keep buildings warmer and reduce heating bills. Materials selected for each task with precise installation.">
-              Утепляем фасады так, чтобы в доме стало теплее, а счета за отопление ниже. Подбираем материалы по задаче и аккуратно выполняем монтаж.
+            <h3 data-ru="Покраска с верёвок" data-en="Rope Access Painting">Покраска с верёвок</h3>
+            <p data-ru="Работаем методом промышленного альпинизма: аккуратно прокрашиваем балконы, парапеты, узлы примыканий и участки, куда не подъехать автовышкой."
+               data-en="Industrial alpinism at work: neatly painting balconies, parapets, junctions and areas where a lift cannot reach.">
+              Работаем методом промышленного альпинизма: аккуратно прокрашиваем балконы, парапеты, узлы примыканий и участки, куда не подъехать автовышкой.
             </p>
           </div>
         </article>
 
         <article class="card reveal">
-          <div class="card-media"><img data-role="shvy" alt="Герметизация швов"></div>
+          <div class="card-media"><img data-role="spray" alt="Покраска аппаратом"></div>
           <div class="card-body">
             <div class="card-num">03</div>
-            <h3 data-ru="Герметизация швов" data-en="Seam Sealing">Герметизация швов</h3>
-            <p data-ru="Герметизируем швы и стыки, чтобы исключить протечки и сквозняки. Используем проверенные материалы для долгой службы фасада."
-               data-en="We seal seams and joints to prevent leaks and drafts, using proven materials for long-lasting facade protection.">
-              Герметизируем швы и стыки, чтобы исключить протечки и сквозняки. Используем проверенные материалы для долгой службы фасада.
+            <h3 data-ru="Покраска аппаратом" data-en="Airless Machine Painting">Покраска аппаратом</h3>
+            <p data-ru="Красим фасады безвоздушным аппаратом — ровное покрытие без полос и наплывов, высокая скорость на больших площадях и аккуратный результат."
+               data-en="Airless spray painting for even coverage without streaks, high speed on large areas and a clean finish.">
+              Красим фасады безвоздушным аппаратом — ровное покрытие без полос и наплывов, высокая скорость на больших площадях и аккуратный результат.
+            </p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media"><img data-role="lift" alt="Автовышки Sinoboom и Genie"></div>
+          <div class="card-body">
+            <div class="card-num">04</div>
+            <h3 data-ru="Работа с автовышек — 80% объёма" data-en="Lift Work — 80% of Projects">Работа с автовышек — 80% объёма</h3>
+            <p data-ru="Основной способ работы — автовышки Sinoboom и Genie (включая Genie Z-60/34). Это безопасно, оперативно и удобно для заказчика на объектах любой сложности."
+               data-en="Our main method — Sinoboom and Genie lifts (including Genie Z-60/34). Safe, fast and efficient on projects of any complexity.">
+              Основной способ работы — автовышки Sinoboom и Genie (включая Genie Z-60/34). Это безопасно, оперативно и удобно для заказчика на объектах любой сложности.
             </p>
           </div>
         </article>
@@ -966,102 +423,107 @@
     </div>
   </section>
 
-  <section id="repair">
+  <section id="process">
     <div class="container">
-      <div class="section-label reveal">02 — <span data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</span></div>
-      <h2 class="reveal" data-ru="Виды ремонта фасада" data-en="Facade Repair Types">Виды ремонта фасада</h2>
-      <div class="two-col">
-        <div class="reveal">
-          <h3 data-ru="Комплексный подход" data-en="Comprehensive Approach">Комплексный подход</h3>
-          <p data-ru="Фасадные работы промышленными альпинистами — комплекс мер для улучшения характеристик, защитных и теплосберегающих свойств. Перед высотными фасадными работами монтажники смотрят на состояние элементов постройки, дают рекомендации и подбирают способ реставрации."
-             data-en="Facade works by industrial climbers improve protective and thermal properties. Before starting high-rise work, we inspect the building, give recommendations, and choose the best restoration method.">
-            Фасадные работы промышленными альпинистами — комплекс мер для улучшения характеристик, защитных и теплосберегающих свойств. Перед высотными фасадными работами монтажники смотрят на состояние элементов постройки, дают рекомендации и подбирают способ реставрации.
-          </p>
-        </div>
-        <div class="reveal">
-          <h3 data-ru="Что мы выполняем" data-en="What We Do">Что мы выполняем</h3>
-          <ul class="minimal-list">
-            <li data-ru="Мойка от загрязнений" data-en="Dirt and grime washing">Мойка от загрязнений</li>
-            <li data-ru="Грунтование поверхности" data-en="Surface priming">Грунтование поверхности</li>
-            <li data-ru="Оштукатуривание" data-en="Plastering">Оштукатуривание</li>
-            <li data-ru="Армирование стеклосеткой" data-en="Fiberglass mesh reinforcement">Армирование стеклосеткой</li>
-            <li data-ru="Защитно-декоративная штукатурка" data-en="Protective and decorative plaster">Защитно-декоративная штукатурка</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="container">
-      <div class="section-label reveal">03 — <span data-ru="О нас" data-en="About">О нас</span></div>
-      <h2 class="reveal" data-ru="Кто мы" data-en="Who We Are">Кто мы</h2>
-      <div class="about-lead reveal">
-        <p data-ru="Мы — Vysokie Horizonty. Работаем в промышленном альпинизме и выполняем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надёжно служить долгие годы."
-           data-en="We are Vysokie Horizonty. We specialize in industrial alpinism and provide a full range of facade works: drip edges, insulation, seam sealing, and more. We focus on results that last for years.">
-          Мы — Vysokie Horizonty. Работаем в промышленном альпинизме и выполняем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надёжно служить долгие годы.
-        </p>
-        <p data-ru="Наши ценности просты: безопасность, честность и внимание к деталям. Мы ставим безопасность на первое место, используем качественные материалы и современное оборудование."
-           data-en="Our values are simple: safety, honesty, and attention to detail. Safety comes first, with quality materials and modern equipment.">
-          Наши ценности просты: безопасность, честность и внимание к деталям. Мы ставим безопасность на первое место, используем качественные материалы и современное оборудование.
-        </p>
-        <p data-ru="История компании началась с небольшой команды людей, которым нравилась работа на высоте и ответственность за результат. Со временем мы выросли, накопили опыт и стали предлагать полный комплекс фасадных услуг."
-           data-en="Our company started as a small team who loved working at height and taking responsibility for the result. Over time, we grew, gained experience, and began offering a full range of facade services.">
-          История компании началась с небольшой команды людей, которым нравилась работа на высоте и ответственность за результат. Со временем мы выросли, накопили опыт и стали предлагать полный комплекс фасадных услуг.
+      <div class="section-head reveal">
+        <div class="section-label">02 — <span data-ru="Как работаем" data-en="Process">Как работаем</span></div>
+        <h2 data-ru="Понятный процесс без сюрпризов" data-en="A Clear Process, No Surprises">Понятный процесс без сюрпризов</h2>
+        <p class="section-desc" data-ru="Три простых шага — от звонка до сдачи готового объекта."
+           data-en="Three simple steps — from first call to finished site.">
+          Три простых шага — от звонка до сдачи готового объекта.
         </p>
       </div>
 
-      <div class="values-grid">
-        <div class="value-item reveal">
-          <div class="value-num">01</div>
-          <h3 data-ru="Опыт" data-en="Experience">Опыт</h3>
-          <p data-ru="Работаем на высоте безопасно и аккуратно. За плечами годы проектов и довольных клиентов."
-             data-en="Safe and accurate work at height, backed by years of projects and satisfied clients.">
-            Работаем на высоте безопасно и аккуратно. За плечами годы проектов и довольных клиентов.
+      <div class="steps-grid reveal">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3 data-ru="Смотрим объект" data-en="Site Review">Смотрим объект</h3>
+          <p data-ru="Приезжаем, оцениваем состояние стены и решаем, где удобнее работать с автовышки, а где — с верёвок."
+             data-en="We visit the site, check wall condition, and decide where a lift is best and where rope access fits.">
+            Приезжаем, оцениваем состояние стены и решаем, где удобнее работать с автовышки, а где — с верёвок.
           </p>
         </div>
-        <div class="value-item reveal">
-          <div class="value-num">02</div>
-          <h3 data-ru="Качество" data-en="Quality">Качество</h3>
-          <p data-ru="Используем проверенные материалы и современные методы. Гарантируем долговечный результат."
-             data-en="Proven materials and modern methods with guaranteed long-lasting results.">
-            Используем проверенные материалы и современные методы. Гарантируем долговечный результат.
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3 data-ru="Считаем и договариваемся" data-en="Estimate & Plan">Считаем и договариваемся</h3>
+          <p data-ru="Фиксируем стоимость, материалы и сроки до начала работ. Без скрытых доплат по ходу."
+             data-en="We fix the price, materials and timeline before starting. No hidden extras later.">
+            Фиксируем стоимость, материалы и сроки до начала работ. Без скрытых доплат по ходу.
           </p>
         </div>
-        <div class="value-item reveal">
-          <div class="value-num">03</div>
-          <h3 data-ru="Скорость" data-en="Speed">Скорость</h3>
-          <p data-ru="Делаем работу быстро, но без спешки. Соблюдаем сроки и бережно относимся к вашему имуществу."
-             data-en="Fast work without rushing. We meet deadlines and treat your property with care.">
-            Делаем работу быстро, но без спешки. Соблюдаем сроки и бережно относимся к вашему имуществу.
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3 data-ru="Делаем и сдаём" data-en="Build & Handover">Делаем и сдаём</h3>
+          <p data-ru="Работаем аккуратно, соблюдаем безопасность и убираем за собой мусор после объекта."
+             data-en="We work neatly, follow safety rules and clean up all debris after the job.">
+            Работаем аккуратно, соблюдаем безопасность и убираем за собой мусор после объекта.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="story">
     <div class="container">
-      <div class="section-label reveal">04 — <span data-ru="Технологии" data-en="Equipment">Технологии</span></div>
-      <div class="two-col">
-        <div class="reveal">
-          <h2 style="margin-bottom: 22px;" data-ru="Промышленный альпинизм" data-en="Industrial Alpinism">Промышленный альпинизм</h2>
-          <p data-ru="Часто при строительстве, ремонте и благоустройстве требуются альпинисты. Там, где нельзя поставить неповоротливую автовышку, нужны промышленные альпинисты. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги."
-             data-en="Industrial climbers are often required in construction, renovation, and landscaping. Where a bulky aerial lift cannot reach, industrial climbers are essential for installation, repair, painting, and cleaning services.">
-            Часто при строительстве, ремонте и благоустройстве требуются альпинисты. Там, где нельзя поставить неповоротливую автовышку, нужны промышленные альпинисты. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги.
+      <div class="section-head reveal">
+        <div class="section-label">03 — <span data-ru="О нас" data-en="About">О нас</span></div>
+        <h2 data-ru="Начинали с подсобников и выросли в своё дело" data-en="Started as Helpers, Built Our Own Trade">Начинали с подсобников и выросли в своё дело</h2>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-text reveal">
+          <p data-ru="Мы — Максим и Ян, промышленные альпинисты из Минска. Начинали с простой помощи на фасадах — носили материалы, готовили стены, учились у опытных мастеров. Прошли каждый этап мокрого фасада своими руками."
+             data-en="We are Maxim and Yan, industrial climbers from Minsk. We started as helpers on facade sites — carrying materials, preparing walls, learning from experienced craftsmen. We mastered every stage of wet facade hands-on.">
+            Мы — Максим и Ян, промышленные альпинисты из Минска. Начинали с простой помощи на фасадах — носили материалы, готовили стены, учились у опытных мастеров. Прошли каждый этап мокрого фасада своими руками.
           </p>
-          <p style="margin-top: 16px;" data-ru="Отточенному мастерству команды «Vysokie Horizonty» доверяют крупные и передовые компании. Работаем с любыми объектами."
-             data-en="Leading companies trust the craftsmanship of Vysokie Horizonty. We work with all types of facilities.">
-            Отточенному мастерству команды «Vysokie Horizonty» доверяют крупные и передовые компании. Работаем с любыми объектами.
+          <p data-ru="Со временем поняли: чтобы делать качественно и быстро, нужна своя техника. Так появились автовышки Sinoboom и Genie, и сейчас 80% работ мы выполняем именно с них, а сложные места закрываем с верёвок."
+             data-en="Over time we realized: to deliver quality quickly, we needed our own equipment. That’s how Sinoboom and Genie lifts appeared — 80% of our work is done from lifts, while tricky areas are handled on ropes.">
+            Со временем поняли: чтобы делать качественно и быстро, нужна своя техника. Так появились автовышки Sinoboom и Genie, и сейчас 80% работ мы выполняем именно с них, а сложные места закрываем с верёвок.
           </p>
-          <div class="tags">
-            <span class="tag">Genie Z-60/34</span>
-            <span class="tag">Sinoboom</span>
-            <span class="tag" data-ru="Верёвочный доступ" data-en="Rope Access">Верёвочный доступ</span>
+          <p data-ru="Про наш путь писали на vc.ru. Сегодня берём объекты по всей Беларуси: частные дома, коммерческие и промышленные здания. Нам важно, чтобы после нас оставался аккуратный фасад и нормальное человеческое отношение."
+             data-en="Our story was featured on vc.ru. Today we take projects across Belarus: private houses, commercial and industrial buildings. What matters to us is a neat facade and honest, respectful work.">
+            Про наш путь писали на vc.ru. Сегодня берём объекты по всей Беларуси: частные дома, коммерческие и промышленные здания. Нам важно, чтобы после нас оставался аккуратный фасад и нормальное человеческое отношение.
+          </p>
+
+          <div class="story-facts">
+            <div class="fact">
+              <strong data-ru="80% работ с автовышек" data-en="80% Work from Lifts">80% работ с автовышек</strong>
+              <span data-ru="Sinoboom и Genie, включая Z-60/34" data-en="Sinoboom and Genie, incl. Z-60/34">Sinoboom и Genie, включая Z-60/34</span>
+            </div>
+            <div class="fact">
+              <strong data-ru="Вся Беларусь" data-en="All Belarus">Вся Беларусь</strong>
+              <span data-ru="Минск и выезд в другие города" data-en="Minsk and travel to other cities">Минск и выезд в другие города</span>
+            </div>
           </div>
         </div>
-        <div class="alpinism-photo reveal">
-          <img data-role="lift" alt="Автовышка Genie Z-60/34">
+
+        <div class="story-photo reveal">
+          <img data-role="story" alt="Vysokie Horizonty — фасадные работы">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cooperation">
+    <div class="container">
+      <div class="coop-box reveal">
+        <div>
+          <div class="section-label" data-ru="Новый сезон · Сотрудничество" data-en="New Season · Cooperation">Новый сезон · Сотрудничество</div>
+          <h2 data-ru="Готовы к сотрудничеству и новым объектам" data-en="Open for Cooperation & New Projects">Готовы к сотрудничеству и новым объектам</h2>
+          <p data-ru="Планируем загрузку на новый сезон и готовы выехать на замер. Делаем мокрые фасады, покраску с верёвок и аппаратом, работаем с автовышек по всей Беларуси. Напишите на почту или в соцсети — обсудим ваш объект и сроки."
+             data-en="We are planning our workload for the new season and ready to visit your site. We do wet facades, rope and machine painting, and lift work across Belarus. Write to us by email or social media — let’s discuss your project and timeline.">
+            Планируем загрузку на новый сезон и готовы выехать на замер. Делаем мокрые фасады, покраску с верёвок и аппаратом, работаем с автовышек по всей Беларуси. Напишите на почту или в соцсети — обсудим ваш объект и сроки.
+          </p>
+        </div>
+
+        <div class="coop-actions">
+          <span class="md-kicker" style="margin-bottom:0;" data-ru="Написать напрямую" data-en="Direct Contact">Написать напрямую</span>
+          <a class="coop-email" href="mailto:mkulikau@mail.ru">mkulikau@mail.ru</a>
+          <div class="md-cta-buttons">
+            <a class="md-btn md-btn-accent" href="mailto:mkulikau@mail.ru" data-ru="Написать на почту" data-en="Send Email">Написать на почту</a>
+            <a class="md-btn" href="https://www.instagram.com/vysokie_horizonty/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a class="md-btn" href="https://www.tiktok.com/@vysokie_horizonty" target="_blank" rel="noopener">TikTok ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1073,15 +535,15 @@
         <div>
           <div class="md-kicker" data-ru="Профиль · Контакты" data-en="Profile · Contacts">Профиль · Контакты</div>
           <h2 class="md-title" data-ru="Высокие Горизонты" data-en="Vysokie Horizonty">Высокие Горизонты</h2>
-          <p class="md-sub" data-ru="Команда промышленных альпинистов из Минска. Максим и Ян — фасадные работы, верёвочный доступ и аренда автовышек Sinoboom и Genie."
-             data-en="Industrial climbing team based in Minsk. Maxim and Yan — facade works, rope access and Sinoboom & Genie aerial lift rental.">
-            Команда промышленных альпинистов из Минска. Максим и Ян — фасадные работы, верёвочный доступ и аренда автовышек Sinoboom и Genie.
+          <p class="md-sub" data-ru="Мокрый фасад, покраска и высотные работы с автовышек по всей Беларуси. Максим и Ян."
+             data-en="Wet facade, painting and high-rise lift works across Belarus. Maxim and Yan.">
+            Мокрый фасад, покраска и высотные работы с автовышек по всей Беларуси. Максим и Ян.
           </p>
         </div>
 
         <div class="md-cta-wrap">
-          <span class="md-kicker" style="margin-bottom:4px;" data-ru="Прямая связь" data-en="Direct Inquiries">Прямая связь</span>
-          <a class="md-email-big" href="mailto:mkulikau@mail.ru">mkulikau@mail.ru</a>
+          <span class="md-kicker" style="margin-bottom:2px;" data-ru="Прямая связь" data-en="Direct Inquiries">Прямая связь</span>
+          <a class="coop-email" href="mailto:mkulikau@mail.ru">mkulikau@mail.ru</a>
           <div class="md-cta-buttons">
             <a class="md-btn md-btn-accent" href="https://www.instagram.com/vysokie_horizonty/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -1091,7 +553,6 @@
               <svg viewBox="0 0 24 24"><path d="M14 4v10.5a4.5 4.5 0 1 1-3-4.2"/><path d="M14 4c1.2 2.4 3.2 3.8 6 4"/></svg>
               <span>TikTok</span>
             </a>
-            <a class="md-btn" href="mailto:mkulikau@mail.ru" data-ru="Написать нам" data-en="Contact Us">Написать нам</a>
           </div>
         </div>
       </div>
@@ -1101,28 +562,25 @@
           <h4 data-ru="Контакты" data-en="Contact">Контакты</h4>
           <p><a href="mailto:mkulikau@mail.ru">mkulikau@mail.ru</a></p>
           <p data-ru="Минск, Беларусь" data-en="Minsk, Belarus">Минск, Беларусь</p>
-          <p data-ru="Выезд по Минску и области" data-en="Serving Minsk & region">Выезд по Минску и области</p>
+          <p data-ru="Работаем по всей Беларуси" data-en="Working across Belarus">Работаем по всей Беларуси</p>
         </div>
-
         <div class="md-col">
-          <h4 data-ru="Команда" data-en="Profile">Команда</h4>
+          <h4 data-ru="Команда" data-en="Team">Команда</h4>
           <p data-ru="Максим и Ян" data-en="Maxim & Yan">Максим и Ян</p>
           <p data-ru="Промышленный альпинизм" data-en="Industrial Alpinism">Промышленный альпинизм</p>
-          <p data-ru="Фасадные работы на высоте" data-en="High-Rise Facade Works">Фасадные работы на высоте</p>
+          <p data-ru="Мокрый фасад" data-en="Wet Facade">Мокрый фасад</p>
         </div>
-
         <div class="md-col">
-          <h4 data-ru="Направления" data-en="Expertise">Направления</h4>
+          <h4 data-ru="Услуги" data-en="Services">Услуги</h4>
           <ul>
-            <li data-ru="Монтаж отливов" data-en="Drip Edge Installation">Монтаж отливов</li>
-            <li data-ru="Утепление фасадов" data-en="Facade Insulation">Утепление фасадов</li>
-            <li data-ru="Герметизация швов" data-en="Seam Sealing">Герметизация швов</li>
-            <li data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</li>
+            <li data-ru="Мокрый фасад" data-en="Wet Facade">Мокрый фасад</li>
+            <li data-ru="Покраска с верёвок" data-en="Rope Access Painting">Покраска с верёвок</li>
+            <li data-ru="Покраска аппаратом" data-en="Machine Painting">Покраска аппаратом</li>
+            <li data-ru="Работа с автовышек (80%)" data-en="Lift Work (80%)">Работа с автовышек (80%)</li>
           </ul>
         </div>
-
         <div class="md-col">
-          <h4 data-ru="Соцсети и техника" data-en="Social & Equipment">Соцсети и техника</h4>
+          <h4 data-ru="Техника и соцсети" data-en="Equipment & Social">Техника и соцсети</h4>
           <p>Sinoboom · Genie Z-60/34</p>
           <div class="md-socials">
             <a href="https://www.instagram.com/vysokie_horizonty/" target="_blank" rel="noopener">
@@ -1170,15 +628,12 @@
   </footer>
 
   <script>
-    // Мобильное меню
     const menuBtn = document.getElementById('menuToggle');
     const mobileNav = document.getElementById('mobileNav');
-
     menuBtn.addEventListener('click', () => {
       const isOpen = mobileNav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
-
     mobileNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileNav.classList.remove('open');
@@ -1186,7 +641,6 @@
       });
     });
 
-    // Появление блоков при скролле
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1200,35 +654,52 @@
       if (!el.classList.contains('visible')) observer.observe(el);
     });
 
-    // Автоподхват фото из GitHub
+    // =========================================================
+    // АВТОСОРТИРОВКА И ЗАМЕНА ФОТО
+    // Приоритет файлов:
+    // wet.jpg / wet-1.jpg / wet-2.jpg  -> Мокрый фасад
+    // rope.jpg / rope-1.jpg            -> Покраска с верёвок
+    // spray.jpg / spray-1.jpg          -> Покраска аппаратом
+    // lift.jpg / lift-1.jpg            -> Автовышки
+    // hero.jpg / hero-1.jpg            -> Главный экран
+    // story.jpg                        -> Блок "О нас"
+    // Файлы с большим номером (wet-2) перекрывают (wet-1).
+    // =========================================================
     async function initPhotos() {
       const imgs = document.querySelectorAll('img[data-role]');
       const assigned = {};
       let allRepoImages = [];
 
-      async function tryLoad(role, filename) {
-        return new Promise(resolve => {
-          const test = new Image();
-          test.onload = () => { assigned[role] = filename; resolve(true); };
-          test.onerror = () => resolve(false);
-          test.src = filename;
-        });
+      function naturalScore(name) {
+        const m = name.match(/-(\d+)\.(jpe?g|png|webp)$/i);
+        if (m) return parseInt(m[1], 10);
+        return 0;
       }
 
-      const preferred = {
-        hero: ['hero.jpg', 'hero.jpeg', 'hero.png', 'IMG_4599.jpeg', 'IMG_4599.jpg'],
-        otliv: ['otliv.jpg', 'otliv.jpeg', 'otliv.png'],
-        uteplenie: ['uteplenie.jpg', 'uteplenie.jpeg', 'uteplenie.png'],
-        shvy: ['shvy.jpg', 'shvy.jpeg', 'shvy.png'],
-        lift: ['lift.jpg', 'lift.jpeg', 'lift.png']
+      function pickBest(list, regexList, exactList) {
+        if (exactList && exactList.length) {
+          for (const ex of exactList) {
+            const exactMatch = list.find(f => f.toLowerCase() === ex.toLowerCase());
+            if (exactMatch) return exactMatch;
+          }
+        }
+        let matched = list.filter(f => regexList.some(rx => rx.test(f)));
+        if (!matched.length) return null;
+        // Сортируем по номеру в конце имени (wet-2 важнее wet-1)
+        matched.sort((a, b) => naturalScore(b) - naturalScore(a));
+        return matched[0];
+      }
+
+      const rules = {
+        wet:   { exact: ['wet.jpg','wet.jpeg','wet.png'], regex: [/^wet/i, /fasad/i, /mokr/i, /utepl/i] },
+        rope:  { exact: ['rope.jpg','rope.jpeg','rope.png'], regex: [/^rope/i, /verev/i, /alpin/i] },
+        spray: { exact: ['spray.jpg','spray.jpeg','spray.png'], regex: [/^spray/i, /apparat/i, /airless/i] },
+        lift:  { exact: ['lift.jpg','lift.jpeg','lift.png'], regex: [/^lift/i, /avtovysh/i, /genie/i, /sinoboom/i] },
+        hero:  { exact: ['hero.jpg','hero.jpeg','hero.png'], regex: [/^hero/i, /4599/i] },
+        story: { exact: ['story.jpg','story.jpeg','story.png'], regex: [/^story/i] }
       };
 
-      for (const role in preferred) {
-        for (const name of preferred[role]) {
-          if (await tryLoad(role, name)) break;
-        }
-      }
-
+      // 1. Получаем список файлов из GitHub API
       try {
         const res = await fetch('https://api.github.com/repos/banksym/banksym.github.io/contents/?ref=main&t=' + Date.now());
         if (res.ok) {
@@ -1237,28 +708,52 @@
             .filter(item => item.type === 'file' && /\.(jpe?g|png|webp)$/i.test(item.name))
             .map(item => item.name);
 
-          const used = new Set(Object.values(assigned));
-          if (!assigned.hero) {
-            const img4599 = allRepoImages.find(f => /4599/i.test(f) && !used.has(f));
-            if (img4599) {
-              assigned.hero = img4599;
-              used.add(img4599);
-            }
-          }
-
-          const roles = ['hero', 'otliv', 'uteplenie', 'shvy', 'lift'];
-          for (const role of roles) {
-            if (!assigned[role]) {
-              const next = allRepoImages.find(f => !used.has(f));
-              if (next) {
-                assigned[role] = next;
-                used.add(next);
-              }
-            }
+          for (const role in rules) {
+            const best = pickBest(allRepoImages, rules[role].regex, rules[role].exact);
+            if (best) assigned[role] = best;
           }
         }
       } catch (e) {}
 
+      // 2. Если API не сработал или чего-то нет — пробуем напрямую стандартные имена
+      async function tryLoad(role, filename) {
+        if (assigned[role]) return;
+        return new Promise(resolve => {
+          const test = new Image();
+          test.onload = () => { assigned[role] = filename; resolve(true); };
+          test.onerror = () => resolve(false);
+          test.src = filename;
+        });
+      }
+
+      const fallbackNames = {
+        wet: ['wet.jpg','wet.jpeg','wet.png','uteplenie.jpg'],
+        rope: ['rope.jpg','rope.jpeg','rope.png','shvy.jpg'],
+        spray: ['spray.jpg','spray.jpeg','spray.png','otliv.jpg'],
+        lift: ['lift.jpg','lift.jpeg','lift.png'],
+        hero: ['hero.jpg','hero.jpeg','hero.png','IMG_4599.jpeg','IMG_4599.jpg'],
+        story: ['story.jpg','story.jpeg','story.png']
+      };
+
+      for (const role in fallbackNames) {
+        if (!assigned[role]) {
+          for (const name of fallbackNames[role]) {
+            if (await tryLoad(role, name)) break;
+          }
+        }
+      }
+
+      // 3. Запасной вариант: распределяем свободные фото из репозитория по незаполненным ролям
+      const used = new Set(Object.values(assigned));
+      const rolesPriority = ['hero', 'wet', 'rope', 'spray', 'lift', 'story'];
+      for (const role of rolesPriority) {
+        if (!assigned[role]) {
+          const next = allRepoImages.find(f => !used.has(f));
+          if (next) { assigned[role] = next; used.add(next); }
+        }
+      }
+
+      // 4. Ставим src тегам с data-role
       imgs.forEach(img => {
         const role = img.getAttribute('data-role');
         if (assigned[role]) {
@@ -1268,21 +763,20 @@
         }
       });
 
+      // 5. Главный слайдер: сначала hero, затем все остальные фото из репозитория (до 8)
       const heroFiles = [];
       if (assigned.hero) heroFiles.push(assigned.hero);
-      allRepoImages.forEach(f => { if (!heroFiles.includes(f)) heroFiles.push(f); });
       Object.values(assigned).forEach(f => { if (f && !heroFiles.includes(f)) heroFiles.push(f); });
-
-      setupHeroSlider(heroFiles);
+      allRepoImages.forEach(f => { if (!heroFiles.includes(f)) heroFiles.push(f); });
+      setupHeroSlider(heroFiles.slice(0, 8));
     }
 
     function setupHeroSlider(files) {
       const container = document.getElementById('heroSlides');
       const hero = document.getElementById('hero');
       if (!container || !hero || !files.length) return;
-
       container.innerHTML = '';
-      const slides = files.slice(0, 5).map((src, i) => {
+      const slides = files.map((src, i) => {
         const img = document.createElement('img');
         img.className = 'hero-slide' + (i === 0 ? ' active' : '');
         img.src = src;
@@ -1290,7 +784,6 @@
         container.appendChild(img);
         return img;
       });
-
       let current = 0;
       function setActive(index) {
         if (index === current || index < 0 || index >= slides.length) return;
@@ -1298,33 +791,22 @@
         current = index;
         slides[current].classList.add('active');
       }
-
       function onScroll() {
         const rect = hero.getBoundingClientRect();
         const heroHeight = Math.max(hero.offsetHeight, 1);
         const scrolled = Math.min(1, Math.max(0, -rect.top / (heroHeight * 0.9)));
         const index = Math.min(slides.length - 1, Math.floor(scrolled * slides.length));
         setActive(index);
-        slides.forEach((slide, i) => {
-          if (i === current) slide.style.transform = `scale(1.02) translateY(${scrolled * 28}px)`;
-        });
       }
-
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
-
       if (slides.length > 1) {
-        setInterval(() => {
-          if (window.scrollY < 80) {
-            setActive((current + 1) % slides.length);
-          }
-        }, 4500);
+        setInterval(() => { if (window.scrollY < 80) setActive((current + 1) % slides.length); }, 5000);
       }
     }
 
     initPhotos();
 
-    // Переключатель RU / EN
     const btn = document.getElementById('langToggle');
     let currentLang = localStorage.getItem('lang') || 'ru';
     function setLang(lang) {
@@ -1336,7 +818,6 @@
       });
       localStorage.setItem('lang', lang);
     }
-
     btn.addEventListener('click', () => setLang(currentLang === 'ru' ? 'en' : 'ru'));
     setLang(currentLang);
   </script>
