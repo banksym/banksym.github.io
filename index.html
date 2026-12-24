@@ -472,17 +472,17 @@
 
       <div class="story-grid">
         <div class="story-text reveal">
-          <p data-ru="Мы — Максим и Ян, промышленные альпинисты из Минска. Начинали с простой помощи на фасадах — носили материалы, готовили стены, учились у опытных мастеров. Прошли каждый этап мокрого фасада своими руками."
-             data-en="We are Maxim and Yan, industrial climbers from Minsk. We started as helpers on facade sites — carrying materials, preparing walls, learning from experienced craftsmen. We mastered every stage of wet facade hands-on.">
-            Мы — Максим и Ян, промышленные альпинисты из Минска. Начинали с простой помощи на фасадах — носили материалы, готовили стены, учились у опытных мастеров. Прошли каждый этап мокрого фасада своими руками.
+          <p data-ru="Мы — Максим и Ян, промышленные альпинисты из Минска. Начинали с нуля — с подсобников на фасадных объектах: замешивали смеси, носили материалы, готовили основания и постепенно прошли каждый этап мокрого фасада на практике."
+             data-en="We are Maxim and Yan, industrial climbers from Minsk. We started from scratch as helpers on facade sites — mixing materials, preparing walls, and learning every stage of wet facade through hands-on practice.">
+            Мы — Максим и Ян, промышленные альпинисты из Минска. Начинали с нуля — с подсобников на фасадных объектах: замешивали смеси, носили материалы, готовили основания и постепенно прошли каждый этап мокрого фасада на практике.
           </p>
-          <p data-ru="Со временем поняли: чтобы делать качественно и быстро, нужна своя техника. Так появились автовышки Sinoboom и Genie, и сейчас 80% работ мы выполняем именно с них, а сложные места закрываем с верёвок."
-             data-en="Over time we realized: to deliver quality quickly, we needed our own equipment. That’s how Sinoboom and Genie lifts appeared — 80% of our work is done from lifts, while tricky areas are handled on ropes.">
-            Со временем поняли: чтобы делать качественно и быстро, нужна своя техника. Так появились автовышки Sinoboom и Genie, и сейчас 80% работ мы выполняем именно с них, а сложные места закрываем с верёвок.
+          <p data-ru="Со временем поняли: чтобы отвечать за результат целиком и работать быстрее, нужна своя техника. Так появились автовышки Sinoboom и Genie. Сейчас 80% работ выполняем именно с них, а сложные участки и труднодоступные места закрываем методом промышленного альпинизма с верёвок."
+             data-en="Over time we realised: to take full responsibility and work faster, we needed our own equipment. That is how our Sinoboom and Genie aerial lifts appeared. Today we do 80% of our work from lifts, while tricky and hard-to-reach areas are handled by rope access.">
+            Со временем поняли: чтобы отвечать за результат целиком и работать быстрее, нужна своя техника. Так появились автовышки Sinoboom и Genie. Сейчас 80% работ выполняем именно с них, а сложные участки и труднодоступные места закрываем методом промышленного альпинизма с верёвок.
           </p>
-          <p data-ru="Про наш путь писали на vc.ru. Сегодня берём объекты по всей Беларуси: частные дома, коммерческие и промышленные здания. Нам важно, чтобы после нас оставался аккуратный фасад и нормальное человеческое отношение."
-             data-en="Our story was featured on vc.ru. Today we take projects across Belarus: private houses, commercial and industrial buildings. What matters to us is a neat facade and honest, respectful work.">
-            Про наш путь писали на vc.ru. Сегодня берём объекты по всей Беларуси: частные дома, коммерческие и промышленные здания. Нам важно, чтобы после нас оставался аккуратный фасад и нормальное человеческое отношение.
+          <p data-ru="Работаем по всей Беларуси: частные дома, коммерческие и промышленные объекты. Нам важно сдать аккуратный фасад, соблюсти сроки и оставить нормальное человеческое впечатление о работе. Готовы брать новые объекты в сезоне."
+             data-en="We work across all of Belarus — private houses, commercial and industrial facilities. We care about a clean facade, meeting deadlines, and honest human attitude. Open for new projects this season.">
+            Работаем по всей Беларуси: частные дома, коммерческие и промышленные объекты. Нам важно сдать аккуратный фасад, соблюсти сроки и оставить нормальное человеческое впечатление о работе. Готовы брать новые объекты в сезоне.
           </p>
 
           <div class="story-facts">
@@ -654,17 +654,6 @@
       if (!el.classList.contains('visible')) observer.observe(el);
     });
 
-    // =========================================================
-    // АВТОСОРТИРОВКА И ЗАМЕНА ФОТО
-    // Приоритет файлов:
-    // wet.jpg / wet-1.jpg / wet-2.jpg  -> Мокрый фасад
-    // rope.jpg / rope-1.jpg            -> Покраска с верёвок
-    // spray.jpg / spray-1.jpg          -> Покраска аппаратом
-    // lift.jpg / lift-1.jpg            -> Автовышки
-    // hero.jpg / hero-1.jpg            -> Главный экран
-    // story.jpg                        -> Блок "О нас"
-    // Файлы с большим номером (wet-2) перекрывают (wet-1).
-    // =========================================================
     async function initPhotos() {
       const imgs = document.querySelectorAll('img[data-role]');
       const assigned = {};
@@ -685,7 +674,6 @@
         }
         let matched = list.filter(f => regexList.some(rx => rx.test(f)));
         if (!matched.length) return null;
-        // Сортируем по номеру в конце имени (wet-2 важнее wet-1)
         matched.sort((a, b) => naturalScore(b) - naturalScore(a));
         return matched[0];
       }
@@ -699,7 +687,6 @@
         story: { exact: ['story.jpg','story.jpeg','story.png'], regex: [/^story/i] }
       };
 
-      // 1. Получаем список файлов из GitHub API
       try {
         const res = await fetch('https://api.github.com/repos/banksym/banksym.github.io/contents/?ref=main&t=' + Date.now());
         if (res.ok) {
@@ -715,7 +702,6 @@
         }
       } catch (e) {}
 
-      // 2. Если API не сработал или чего-то нет — пробуем напрямую стандартные имена
       async function tryLoad(role, filename) {
         if (assigned[role]) return;
         return new Promise(resolve => {
@@ -743,7 +729,6 @@
         }
       }
 
-      // 3. Запасной вариант: распределяем свободные фото из репозитория по незаполненным ролям
       const used = new Set(Object.values(assigned));
       const rolesPriority = ['hero', 'wet', 'rope', 'spray', 'lift', 'story'];
       for (const role of rolesPriority) {
@@ -753,7 +738,6 @@
         }
       }
 
-      // 4. Ставим src тегам с data-role
       imgs.forEach(img => {
         const role = img.getAttribute('data-role');
         if (assigned[role]) {
@@ -763,7 +747,6 @@
         }
       });
 
-      // 5. Главный слайдер: сначала hero, затем все остальные фото из репозитория (до 8)
       const heroFiles = [];
       if (assigned.hero) heroFiles.push(assigned.hero);
       Object.values(assigned).forEach(f => { if (f && !heroFiles.includes(f)) heroFiles.push(f); });
