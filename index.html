@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vysokie Horizonty — промышленный альпинизм и фасадные работы</title>
+  <meta name="description" content="Промышленный альпинизм и фасадные работы в Минске. Монтаж отливов, утепление, герметизация швов, ремонт фасадов, автовышки Sinoboom и Genie.">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #262626;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #bbf7d0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(20, 20, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--text); }
+    .lang-btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .hero {
+      padding: 88px 0 72px;
+      background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 12px;
+    }
+    .hero .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--text);
+      margin: 20px auto;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      text-align: center;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 400;
+      margin: 0 0 36px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .list {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .list li { margin-bottom: 8px; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+    .value-item {
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .value-item h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      font-weight: 500;
+    }
+    .value-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .photo-box {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px dashed #334155;
+      border-radius: 16px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+    }
+    .contact {
+      text-align: center;
+    }
+    .contact a.email {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 1.3rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">VYSOKIE HORIZONTY</a>
+      <nav>
+        <a href="#services" data-ru="Услуги" data-en="Services">Услуги</a>
+        <a href="#repair" data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</a>
+        <a href="#about" data-ru="О нас" data-en="About">О нас</a>
+        <a href="#contact" data-ru="Контакты" data-en="Contacts">Контакты</a>
+      </nav>
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 data-ru="Vysokie Horizonty — промышленный альпинизм и фасадные работы"
+          data-en="Vysokie Horizonty — Industrial Alpinism & Facade Works">
+        Vysokie Horizonty — промышленный альпинизм и фасадные работы
+      </h1>
+      <div class="divider"></div>
+      <p data-ru="Работаем с автовышек и методом промышленного альпинизма. Используем профессиональную технику для безопасного и оперативного выполнения фасадных работ на высоте."
+         data-en="We work from aerial lifts and via industrial alpinism. We use professional equipment for safe and efficient high-rise facade work.">
+        Работаем с автовышек и методом промышленного альпинизма. Используем профессиональную технику для безопасного и оперативного выполнения фасадных работ на высоте.
+      </p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2 data-ru="Наши главные услуги" data-en="Our Main Services">Наши главные услуги</h2>
+      <div class="services-grid">
+        <div class="card">
+          <h3 data-ru="Монтаж отливов" data-en="Drip Edge & Sill Installation">Монтаж отливов</h3>
+          <p data-ru="Делаем аккуратные и прочные отливы, чтобы вода отводилась от фасада, а стены оставались сухими. Работаем быстро и безопасно с применением промышленного альпинизма."
+             data-en="We install neat and durable drip edges so water drains away from the facade and walls stay dry. Fast and safe work using industrial alpinism.">
+            Делаем аккуратные и прочные отливы, чтобы вода отводилась от фасада, а стены оставались сухими. Работаем быстро и безопасно с применением промышленного альпинизма.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-ru="Утепление фасадов" data-en="Facade Insulation">Утепление фасадов</h3>
+          <p data-ru="Утепляем фасады так, чтобы в доме стало теплее, а счета за отопление ниже. Подбираем материалы по задаче и аккуратно выполняем монтаж."
+             data-en="We insulate facades to make buildings warmer and reduce heating bills. We select materials for each task and perform precise installation.">
+            Утепляем фасады так, чтобы в доме стало теплее, а счета за отопление ниже. Подбираем материалы по задаче и аккуратно выполняем монтаж.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-ru="Герметизация швов" data-en="Joint & Seam Sealing">Герметизация швов</h3>
+          <p data-ru="Герметизируем швы и стыки, чтобы исключить протечки и сквозняки. Используем проверенные материалы для долгой службы фасада."
+             data-en="We seal seams and joints to prevent leaks and drafts, using proven materials for long-lasting facade protection.">
+            Герметизируем швы и стыки, чтобы исключить протечки и сквозняки. Используем проверенные материалы для долгой службы фасада.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="repair">
+    <div class="container">
+      <h2 data-ru="Ремонт фасадов" data-en="Facade Repair">Ремонт фасадов</h2>
+      <div class="two-col">
+        <div>
+          <h3 data-ru="Виды ремонта фасада" data-en="Types of Facade Repair">Виды ремонта фасада</h3>
+          <p data-ru="Фасадные работы промышленными альпинистами — комплекс мер для улучшения характеристик, защитных и теплосберегающих свойств. Перед высотными фасадными работами монтажники смотрят на состояние элементов постройки, дают рекомендации и подбирают способ реставрации."
+             data-en="Facade works by industrial climbers are a set of measures to improve protective and thermal properties. Before starting high-rise work, our technicians inspect the building elements, give recommendations, and choose the best restoration method.">
+            Фасадные работы промышленными альпинистами — комплекс мер для улучшения характеристик, защитных и теплосберегающих свойств. Перед высотными фасадными работами монтажники смотрят на состояние элементов постройки, дают рекомендации и подбирают способ реставрации.
+          </p>
+        </div>
+        <div>
+          <h3 data-ru="Виды работ по фасадной части" data-en="Facade Work Types">Виды работ по фасадной части</h3>
+          <ul class="list">
+            <li data-ru="мойка от загрязнений" data-en="dirt and grime washing">мойка от загрязнений</li>
+            <li data-ru="грунтование поверхности" data-en="surface priming">грунтование поверхности</li>
+            <li data-ru="оштукатуривание" data-en="plastering">оштукатуривание</li>
+            <li data-ru="армирование стеклосеткой" data-en="fiberglass mesh reinforcement">армирование стеклосеткой</li>
+            <li data-ru="нанесение защитно-декоративной штукатурки" data-en="application of protective and decorative plaster">нанесение защитно-декоративной штукатурки</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 data-ru="О нас" data-en="About Us">О нас</h2>
+      <div class="about-text">
+        <p data-ru="Мы — Vysokie Horizonty. Мы работаем в промышленном альпинизме и делаем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надежно служить долгие годы."
+           data-en="We are Vysokie Horizonty. We specialize in industrial alpinism and provide a full range of facade works: drip edge installation, insulation, seam sealing, and more. We focus on results that last for years.">
+          Мы — Vysokie Horizonty. Мы работаем в промышленном альпинизме и делаем комплекс фасадных работ: монтаж отливов, утепление, герметизация швов и многое другое. Нам важен результат, который будет надежно служить долгие годы.
+        </p>
+        <p data-ru="Наши ценности просты: безопасность, честность и внимание к деталям. Мы ставим безопасность на первое место, используем качественные материалы и современное оборудование. С нами вы получаете аккуратную работу, соблюдение сроков и уважительное отношение к вашему имуществу."
+           data-en="Our values are simple: safety, honesty, and attention to detail. We put safety first and use quality materials and modern equipment. With us, you get neat work, on-time delivery, and respect for your property.">
+          Наши ценности просты: безопасность, честность и внимание к деталям. Мы ставим безопасность на первое место, используем качественные материалы и современное оборудование. С нами вы получаете аккуратную работу, соблюдение сроков и уважительное отношение к вашему имуществу.
+        </p>
+        <p data-ru="История компании началась с небольшой команды людей, которым нравилась работа на высоте и ответственность за результат. Со временем мы выросли, накопили опыт и стали предлагать полный комплекс фасадных услуг. Мы искренне любим свое дело и готовы помочь вам с любыми задачами по фасаду."
+           data-en="Our company started as a small team of people who loved working at height and taking responsibility for the result. Over time, we grew, gained experience, and began offering a full range of facade services. We genuinely love our work and are ready to help with any facade task.">
+          История компании началась с небольшой команды людей, которым нравилась работа на высоте и ответственность за результат. Со временем мы выросли, накопили опыт и стали предлагать полный комплекс фасадных услуг. Мы искренне любим свое дело и готовы помочь вам с любыми задачами по фасаду.
+        </p>
+      </div>
+      <div class="values-grid" style="margin-top: 32px;">
+        <div class="value-item">
+          <h3 data-ru="Опыт" data-en="Experience">Опыт</h3>
+          <p data-ru="Работаем на высоте безопасно и аккуратно. За плечами годы проектов и довольных клиентов."
+             data-en="We work at height safely and accurately, backed by years of projects and satisfied clients.">
+            Работаем на высоте безопасно и аккуратно. За плечами годы проектов и довольных клиентов.
+          </p>
+        </div>
+        <div class="value-item">
+          <h3 data-ru="Качество" data-en="Quality">Качество</h3>
+          <p data-ru="Используем проверенные материалы и современные методы. Гарантируем долговечный результат."
+             data-en="We use proven materials and modern methods. We guarantee long-lasting results.">
+            Используем проверенные материалы и современные методы. Гарантируем долговечный результат.
+          </p>
+        </div>
+        <div class="value-item">
+          <h3 data-ru="Скорость" data-en="Speed">Скорость</h3>
+          <p data-ru="Делаем работу быстро, но без спешки. Соблюдаем сроки и бережно относимся к вашему имуществу."
+             data-en="We work quickly without rushing. We meet deadlines and treat your property with care.">
+            Делаем работу быстро, но без спешки. Соблюдаем сроки и бережно относимся к вашему имуществу.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container two-col">
+      <div>
+        <h2 style="text-align:left;" data-ru="Промышленный альпинизм" data-en="Industrial Alpinism">Промышленный альпинизм</h2>
+        <p data-ru="Часто при строительстве, ремонте, благоустройстве требуются альпинисты. Промышленный альпинизм и высота — неразделимые понятия. Там, где нельзя поставить неповоротливую автовышку, нужны альпинисты. Промышленный альпинизм — это многопрофильные мастера. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги. Отточенному мастерству команды «Vysokie Horizonty» доверяют многие крупные и передовые компании."
+           data-en="Industrial climbers are often required in construction, renovation, and landscaping. Where it is impossible to position a bulky aerial lift, climbers are essential. Industrial alpinists are multi-skilled specialists performing installation, construction, repair, painting, and cleaning services. Many large and leading companies trust the craftsmanship of the Vysokie Horizonty team.">
+          Часто при строительстве, ремонте, благоустройстве требуются альпинисты. Промышленный альпинизм и высота — неразделимые понятия. Там, где нельзя поставить неповоротливую автовышку, нужны альпинисты. Промышленный альпинизм — это многопрофильные мастера. Они выполняют монтажные, строительные, ремонтные, лакокрасочные и клининговые услуги. Отточенному мастерству команды «Vysokie Horizonty» доверяют многие крупные и передовые компании.
+        </p>
+        <p data-ru="Работаем с любыми объектами. Используем автовышки Genie (включая Genie Z-60/34) и Sinoboom."
+           data-en="We work with all types of facilities. We use Genie (including Genie Z-60/34) and Sinoboom aerial lifts.">
+          Работаем с любыми объектами. Используем автовышки Genie (включая Genie Z-60/34) и Sinoboom.
+        </p>
+      </div>
+      <div class="photo-box" data-ru="Здесь будет ваше фото с автовышкой" data-en="Place your aerial lift photo here">
+        Здесь будет ваше фото с автовышкой
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 data-ru="Контакты" data-en="Contacts">Контакты</h2>
+      <p data-ru="Минск, Беларусь · Максим и Ян" data-en="Minsk, Belarus · Maxim and Yan">Минск, Беларусь · Максим и Ян</p>
+      <a class="email" href="mailto:mkulikau@mail.ru">mkulikau@mail.ru</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span data-ru="© Vysokie Horizonty — промышленный альпинизм и фасадные работы, Минск."
+            data-en="© Vysokie Horizonty — Industrial Alpinism & Facade Works, Minsk.">
+        © Vysokie Horizonty — промышленный альпинизм и фасадные работы, Минск.
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('langToggle');
+    let currentLang = localStorage.getItem('lang') || 'ru';
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      btn.textContent = lang === 'ru' ? 'EN' : 'RU';
+      document.querySelectorAll('[data-ru]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+      localStorage.setItem('lang', lang);
+    }
+    btn.addEventListener('click', () => setLang(currentLang === 'ru' ? 'en' : 'ru'));
+    setLang(currentLang);
+  </script>
+</body>
+</html>
