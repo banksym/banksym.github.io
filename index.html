@@ -242,8 +242,6 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .work-media{flex:1;min-height:0;overflow:hidden;background:#151515;position:relative}
 .work-media img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform .8s cubic-bezier(.22,1,.36,1)}
 .work-card:hover .work-media img{transform:scale(1.05)}
-.work-caption{padding:12px 14px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-shrink:0;background:var(--surface)}
-.work-caption span:last-child{color:var(--accent)}
 .works-empty{color:var(--muted);font-size:.95rem}
 
 /* PROCESS */
@@ -411,7 +409,6 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 <div class="section-head reveal">
 <div class="section-label">01 — <span data-ru="Услуги" data-en="Services">Услуги</span></div>
 <h2 data-ru="Что мы делаем" data-en="What We Do">Что мы делаем</h2>
-<p class="section-desc" data-ru="Небольшая официальная организация из Минска. Специализируемся на мокром фасаде и покраске. 80% работ выполняем с автовышек Sinoboom и Genie, сложные участки закрываем методом промышленного альпинизма." data-en="A small official company from Minsk. We specialise in wet facades and painting. 80% of our work is done from Sinoboom and Genie lifts, while tricky spots are handled via industrial alpinism.">Небольшая официальная организация из Минска. Специализируемся на мокром фасаде и покраске. 80% работ выполняем с автовышек Sinoboom и Genie, сложные участки закрываем методом промышленного альпинизма.</p>
 </div>
 <div class="services-grid">
 <article class="card reveal">
@@ -455,7 +452,6 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 <div class="section-head reveal">
 <div class="section-label">02 — <span data-ru="Схема" data-en="Scheme">Схема</span></div>
 <h2 data-ru="Как устроен мокрый фасад и наша работа" data-en="How Wet Facade & Our Work Are Built">Как устроен мокрый фасад и наша работа</h2>
-<p class="section-desc" data-ru="Коротко и наглядно: что входит в пирог мокрого фасада, каким способом мы работаем на высоте и из каких этапов состоит заказ." data-en="Clear and simple: what wet facade layers consist of, how we work at height, and what stages a project goes through.">Коротко и наглядно: что входит в пирог мокрого фасада, каким способом мы работаем на высоте и из каких этапов состоит заказ.</p>
 </div>
 
 <div class="scheme-layout reveal">
@@ -538,7 +534,6 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 <div class="section-head reveal">
 <div class="section-label">03 — <span data-ru="География работ" data-en="Project Geography">География работ</span></div>
 <h2 data-ru="Наши работы по городам Беларуси" data-en="Our Works Across Belarus">Наши работы по городам Беларуси</h2>
-<p class="section-desc" data-ru="Выезжаем на объекты по всей стране. Для каждого города можно загрузить фото с именем файла (например, minsk-1.jpg, brest-1.jpg) — оно автоматически появится в карточке." data-en="We travel to sites across the whole country. Upload a photo named by city (e.g. minsk-1.jpg, brest-1.jpg) and it will automatically appear in the city card.">Выезжаем на объекты по всей стране. Для каждого города можно загрузить фото с именем файла (например, minsk-1.jpg, brest-1.jpg) — оно автоматически появится в карточке.</p>
 </div>
 <div class="cities-grid" id="citiesGrid">
 <article class="city-card reveal" data-city="minsk">
@@ -602,10 +597,9 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 <div class="section-head reveal">
 <div class="section-label">04 — <span data-ru="Наши работы" data-en="Selected Works">Наши работы</span></div>
 <h2 data-ru="Фото с объектов" data-en="Projects in Photos">Фото с объектов</h2>
-<p class="section-desc" data-ru="Все загруженные фото автоматически распределяются по категориям и формату: вертикальные и горизонтальные кадры выстраиваются в аккуратную сетку." data-en="All uploaded photos are automatically sorted by category and aspect ratio: vertical and horizontal shots are arranged in a clean grid.">Все загруженные фото автоматически распределяются по категориям и формату: вертикальные и горизонтальные кадры выстраиваются в аккуратную сетку.</p>
 </div>
 <div class="works-grid" id="worksGrid"></div>
-<p class="works-empty" id="worksEmpty" style="display:none" data-ru="Фото пока не загружены — загрузите файлы с именами wet-1.jpg, rope-1.jpg, spray-1.jpg, lift-1.jpg." data-en="No photos yet — upload files named wet-1.jpg, rope-1.jpg, spray-1.jpg, lift-1.jpg.">Фото пока не загружены — загрузите файлы с именами wet-1.jpg, rope-1.jpg, spray-1.jpg, lift-1.jpg.</p>
+<p class="works-empty" id="worksEmpty" style="display:none" data-ru="Фото пока не загружены." data-en="No photos yet.">Фото пока не загружены.</p>
 </div>
 </section>
 
@@ -614,7 +608,6 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 <div class="section-head reveal">
 <div class="section-label">05 — <span data-ru="Как работаем" data-en="Process">Как работаем</span></div>
 <h2 data-ru="Понятный процесс без сюрпризов" data-en="A Clear Process, No Surprises">Понятный процесс без сюрпризов</h2>
-<p class="section-desc" data-ru="Три простых шага — от звонка до сдачи готового объекта." data-en="Three simple steps — from first call to finished site.">Три простых шага — от звонка до сдачи готового объекта.</p>
 </div>
 <div class="steps-grid reveal">
 <div class="step">
@@ -896,14 +889,6 @@ function onScrollFrame(){
 }
 window.addEventListener('scroll',()=>{if(!scrollTicking){scrollTicking=true;requestAnimationFrame(onScrollFrame)}},{passive:true});
 
-const categoryLabels={
-  wet:{ru:'Мокрый фасад',en:'Wet Facade'},
-  rope:{ru:'Покраска с верёвок',en:'Rope Access Painting'},
-  spray:{ru:'Покраска аппаратом',en:'Airless Machine Painting'},
-  lift:{ru:'Работы с автовышек',en:'Aerial Lift Works'},
-  story:{ru:'На объекте',en:'On Site'},
-  other:{ru:'Наши работы',en:'Our Works'}
-};
 const cityKeys=['minsk','brest','gomel','grodno','vitebsk','mogilev'];
 const categoryOrder=['wet','rope','spray','lift','story','other'];
 const galleryItems=[];
@@ -981,20 +966,10 @@ function buildGallery(){
     const media=document.createElement('div');
     media.className='work-media';
     const img=document.createElement('img');
-    img.src=item.name;img.alt=item.name;img.loading='lazy';img.decoding='async';
+    img.src=item.name;img.alt='Vysokie Horizonty';img.loading='lazy';img.decoding='async';
     markOrientation(img,media,card);
     media.appendChild(img);
-    const caption=document.createElement('div');
-    caption.className='work-caption';
-    const left=document.createElement('span');
-    left.className='work-cat';
-    left.setAttribute('data-ru',categoryLabels[item.cat].ru);
-    left.setAttribute('data-en',categoryLabels[item.cat].en);
-    left.textContent=categoryLabels[item.cat][currentLang];
-    const right=document.createElement('span');
-    right.textContent='#'+String(item.idx).padStart(2,'0');
-    caption.appendChild(left);caption.appendChild(right);
-    card.appendChild(media);card.appendChild(caption);
+    card.appendChild(media);
     worksGrid.appendChild(card);
   });
   observeNewReveals();
@@ -1121,9 +1096,6 @@ function setLang(lang){
   document.documentElement.lang=lang;
   btn.textContent=lang==='ru'?'EN':'RU';
   document.querySelectorAll('[data-ru]').forEach(el=>{
-    el.textContent=el.getAttribute('data-'+lang);
-  });
-  document.querySelectorAll('.work-cat').forEach(el=>{
     el.textContent=el.getAttribute('data-'+lang);
   });
   if(worksEmpty)worksEmpty.textContent=worksEmpty.getAttribute('data-'+lang);
