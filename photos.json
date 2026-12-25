@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-25T21:25:42Z",
+  "assigned": {
+    "hero": "hero-1-1798233941.jpg",
+    "wet": "wet-1.jpg",
+    "rope": "rope-1.jpg",
+    "lift": "lift-1.jpg"
+  },
+  "cities": {},
+  "works": [
+    "wet-1.jpg",
+    "rope-1.jpg",
+    "lift-1.jpg",
+    "work-4.jpg",
+    "work-3.jpg",
+    "work-2.jpg",
+    "work-1.jpg"
+  ],
+  "heroSlides": [
+    "hero-1-1798233941.jpg",
+    "wet-1.jpg",
+    "rope-1.jpg",
+    "lift-1.jpg",
+    "work-4.jpg",
+    "work-3.jpg",
+    "work-2.jpg",
+    "work-1.jpg"
+  ],
+  "allImages": [
+    "work-4.jpg",
+    "wet-1.jpg",
+    "work-2.jpg",
+    "work-3.jpg",
+    "hero-1-1798233940.jpg",
+    "rope-1.jpg",
+    "hero-1.jpg",
+    "lift-1.jpg",
+    "hero-1-1798233941.jpg",
+    "work-1.jpg"
+  ],
+  "hashes": {
+    "hero-1.jpg": "85bb110e884119a7bab1b49475eb53653b7e91eb718c886074f6ade1ed102fd9",
+    "work-1.jpg": "f67bd44fde94615c0bf62cd9bb3e3e44ff0d3a86d5286076666b7a1f5c815ebe",
+    "work-2.jpg": "6f4a1011bb4f46863c6ee459e0d8c51599a8e54bf160b09ad80ec27aec4d7bdd",
+    "lift-1.jpg": "9a9d376fefe0a795bcc8256dd83d7defa5ad26b83763ff38ba5527aa01c44248",
+    "wet-1.jpg": "e6b0ba5d7beb8e8c580ef86d2946d46b749211474430f0348804cea4946282ab",
+    "hero-1-1798233940.jpg": "5dad9260efa670781a4d4ef559330c831f73a66e3a2ae03018a99e6dc3f55466",
+    "work-3.jpg": "1e270fb601efc0c4f4a3e79585ae4676b35cc1af852b34dc11da3014a94516bb",
+    "hero-1-1798233941.jpg": "ec72af126995abd5724d5d106f1110f134fc9282ff0c6f383c6a9a25e4a58bfa",
+    "rope-1.jpg": "199176ca0aeb8283ce5cf6f069bce0805f68da80d7a3bb126792a537dec6225a",
+    "work-4.jpg": "1eae9549ad655703ab1d3f8ecd2dff15ce486bc44a1e5fd85858218028670393"
+  }
+}
