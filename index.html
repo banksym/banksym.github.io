@@ -132,6 +132,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Ro
 img{max-width:100%;height:auto;display:block}
 a,button{-webkit-tap-highlight-color:transparent}
 .container{width:100%;max-width:var(--container);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+
 header{position:fixed;top:0;left:0;right:0;z-index:200;background:transparent;padding-top:env(safe-area-inset-top);transition:background .35s ease,backdrop-filter .35s ease,border-color .35s ease}
 header.scrolled{background:rgba(10,10,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:14px}
@@ -234,15 +235,174 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .city-desc{margin:0;color:var(--muted);font-size:.92rem;flex:1}
 .cities-note{margin-top:24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.86rem}
 
-/* WORKS */
-.works-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(210px,21vw,270px);grid-auto-flow:dense;gap:clamp(14px,2vw,22px)}
-.work-card{background:var(--surface);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;transition:background .3s,border-color .3s}
-.work-card:hover{background:var(--surface-2);border-color:var(--border-strong)}
-.work-card.is-portrait{grid-row:span 2}
-.work-media{flex:1;min-height:0;overflow:hidden;background:#151515;position:relative}
-.work-media img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.work-card:hover .work-media img{transform:scale(1.05)}
+/* === ФОТОАЛЬБОМ (КОМПАКТНАЯ СЕТКА) === */
+.works-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(10px,1.8vw,18px);
+}
+.work-card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  overflow:hidden;
+  aspect-ratio:4/3;
+  cursor:pointer;
+  transition:border-color .3s,transform .35s cubic-bezier(.22,1,.36,1);
+}
+.work-card:hover{
+  border-color:var(--border-strong);
+  transform:translateY(-3px);
+}
+.work-card .work-media{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#151515;
+}
+.work-card .work-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .3s;
+}
+.work-card:hover .work-media img{
+  transform:scale(1.06);
+}
+.work-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.45),transparent 45%);
+  opacity:0;
+  transition:opacity .3s;
+  pointer-events:none;
+}
+.work-card:hover::after{opacity:1}
 .works-empty{color:var(--muted);font-size:.95rem}
+.album-hint{
+  margin-top:16px;
+  font-size:.8rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* === ПОЛНОЭКРАННЫЙ АЛЬБОМ / ЛАЙТБОКС === */
+.album-modal{
+  position:fixed;
+  inset:0;
+  z-index:400;
+  background:rgba(6,6,7,.96);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  display:flex;
+  flex-direction:column;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+.album-modal.open{
+  opacity:1;
+  pointer-events:auto;
+}
+.album-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:calc(14px + env(safe-area-inset-top)) 18px 12px;
+  border-bottom:1px solid var(--border);
+}
+.album-counter{
+  font-size:.82rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.album-close{
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:transparent;
+  color:var(--text);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  padding:0;
+}
+.album-close:hover{background:var(--accent);color:var(--accent-dark);border-color:var(--accent)}
+.album-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none}
+
+.album-stage{
+  position:relative;
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 56px;
+}
+.album-image{
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border-radius:4px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  user-select:none;
+}
+.album-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:rgba(15,15,17,.72);
+  color:var(--text);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  padding:0;
+  z-index:2;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.album-arrow:hover{background:var(--accent);color:var(--accent-dark);border-color:var(--accent)}
+.album-arrow.prev{left:10px}
+.album-arrow.next{right:10px}
+.album-arrow svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.album-thumbs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--border);
+  scrollbar-width:none;
+}
+.album-thumbs::-webkit-scrollbar{display:none}
+.album-thumb{
+  flex:0 0 62px;
+  width:62px;
+  height:62px;
+  border-radius:6px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  opacity:.45;
+  cursor:pointer;
+  transition:opacity .2s,border-color .2s;
+  padding:0;
+  background:#111;
+}
+.album-thumb.active{opacity:1;border-color:var(--accent)}
+.album-thumb img{width:100%;height:100%;object-fit:cover}
 
 /* PROCESS */
 .steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
@@ -314,8 +474,8 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 
 @media(max-width:1024px){
 .md-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.works-grid,.cities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.works-grid{grid-auto-rows:clamp(200px,28vw,260px)}
+.works-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .scheme-layout{grid-template-columns:1fr}
 }
 @media(max-width:900px){
@@ -330,10 +490,14 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .header-inner{min-height:62px}
 .hero{min-height:90svh;padding:80px 0 64px}
 .services-grid,.cities-grid{grid-template-columns:1fr}
-.works-grid{grid-template-columns:1fr;grid-auto-rows:auto}
-.work-card.is-portrait{grid-row:auto}
-.work-media{aspect-ratio:4/3}
-.work-card.is-portrait .work-media{aspect-ratio:3/4}
+/* На телефоне альбом в 2 колонки, чтобы не листать вниз */
+.works-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.work-card{
+  aspect-ratio:1/1;
+}
 .story-facts{grid-template-columns:1fr}
 .md-grid{grid-template-columns:1fr;gap:24px;padding:34px 0 40px}
 .md-cta-buttons,.coop-actions{width:100%;flex-direction:column}
@@ -346,6 +510,9 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .scheme-flow{grid-template-columns:1fr}
 .ratio-legend{grid-template-columns:1fr}
 .facade-layer{grid-template-columns:36px minmax(0,1fr);padding:12px}
+.album-stage{padding:10px 12px}
+.album-arrow.prev{left:6px}
+.album-arrow.next{right:6px}
 }
 @media(max-width:380px){
 :root{--gutter:14px}
@@ -353,7 +520,7 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .hero-title{font-size:1.85rem}
 .md-watermark span{font-size:1.18rem}
 }
-@media(hover:none){.card:hover,.city-card:hover{transform:none}.card:hover .card-media img{transform:none}}
+@media(hover:none){.card:hover,.city-card:hover,.work-card:hover{transform:none}.card:hover .card-media img,.work-card:hover .work-media img{transform:none}}
 @media(prefers-reduced-motion:reduce){
 .reveal,.hero-slide,.card,.card-media img,header,.hero-scroll svg{transition:none!important;animation:none!important}
 .reveal{opacity:1;transform:none}
@@ -600,6 +767,7 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 </div>
 <div class="works-grid" id="worksGrid"></div>
 <p class="works-empty" id="worksEmpty" style="display:none" data-ru="Фото пока не загружены." data-en="No photos yet.">Фото пока не загружены.</p>
+<p class="album-hint reveal" data-ru="Нажмите на фото, чтобы открыть альбом" data-en="Tap any photo to open the album">Нажмите на фото, чтобы открыть альбом</p>
 </div>
 </section>
 
@@ -769,16 +937,40 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 </div>
 </footer>
 
+<!-- ПОЛНОЭКРАННЫЙ ФОТОАЛЬБОМ -->
+<div class="album-modal" id="albumModal" aria-hidden="true" role="dialog" aria-modal="true">
+<div class="album-top">
+<span class="album-counter" id="albumCounter">1 / 1</span>
+<button class="album-close" id="albumClose" type="button" aria-label="Закрыть альбом">
+<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+<div class="album-stage" id="albumStage">
+<button class="album-arrow prev" id="albumPrev" type="button" aria-label="Предыдущее фото">
+<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+</button>
+<img class="album-image" id="albumImage" src="" alt="Vysokie Horizonty">
+<button class="album-arrow next" id="albumNext" type="button" aria-label="Следующее фото">
+<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+</div>
+<div class="album-thumbs" id="albumThumbs"></div>
+</div>
+
 <button class="to-top" id="toTop" type="button" aria-label="Наверх">
 <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
 <script>
 const menuBtn=document.getElementById('menuToggle'),mobileNav=document.getElementById('mobileNav'),siteHeader=document.getElementById('siteHeader'),toTopBtn=document.getElementById('toTop'),heroEl=document.getElementById('hero'),heroSlidesEl=document.getElementById('heroSlides'),heroInner=document.getElementById('heroInner'),worksGrid=document.getElementById('worksGrid'),worksEmpty=document.getElementById('worksEmpty'),citiesGrid=document.getElementById('citiesGrid');
+const albumModal=document.getElementById('albumModal'),albumImage=document.getElementById('albumImage'),albumCounter=document.getElementById('albumCounter'),albumThumbs=document.getElementById('albumThumbs'),albumClose=document.getElementById('albumClose'),albumPrev=document.getElementById('albumPrev'),albumNext=document.getElementById('albumNext');
+
 let heroSlides=[],heroIndex=0;
 let currentLang=localStorage.getItem('lang')||'ru';
 let allRepoImages=[];
 let assigned={};
+let albumPhotos=[];
+let albumIndex=0;
 
 menuBtn.addEventListener('click',()=>{const o=mobileNav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o?'true':'false')});
 
@@ -793,13 +985,70 @@ function observeNewReveals(){document.querySelectorAll('.reveal:not(.visible)').
 function markOrientation(img,container,card){
   const apply=()=>{
     if(!img.naturalWidth||!img.naturalHeight)return;
-    const isPortrait=img.naturalHeight>img.naturalWidth*1.08;
+    const isPortrait=img.naturalHeight>img.naturalWidth*1.05;
     if(container)container.classList.toggle('is-portrait',isPortrait);
     if(card)card.classList.toggle('is-portrait',isPortrait);
   };
   if(img.complete&&img.naturalWidth)apply();
   else img.addEventListener('load',apply,{once:true});
 }
+
+/* === АЛЬБОМ / ЛАЙТБОКС === */
+function renderAlbum(){
+  if(!albumPhotos.length)return;
+  albumIndex=(albumIndex+albumPhotos.length)%albumPhotos.length;
+  const src=albumPhotos[albumIndex];
+  albumImage.src=src;
+  albumCounter.textContent=(albumIndex+1)+' / '+albumPhotos.length;
+
+  albumThumbs.querySelectorAll('.album-thumb').forEach((btn,i)=>{
+    btn.classList.toggle('active',i===albumIndex);
+    if(i===albumIndex)btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  });
+}
+
+function openAlbum(index){
+  if(!albumPhotos.length)return;
+  albumIndex=index;
+  albumModal.classList.add('open');
+  albumModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  renderAlbum();
+}
+
+function closeAlbum(){
+  albumModal.classList.remove('open');
+  albumModal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+
+albumClose.addEventListener('click',closeAlbum);
+albumModal.addEventListener('click',e=>{
+  if(e.target===albumModal||e.target===document.getElementById('albumStage'))closeAlbum();
+});
+albumPrev.addEventListener('click',e=>{e.stopPropagation();albumIndex--;renderAlbum()});
+albumNext.addEventListener('click',e=>{e.stopPropagation();albumIndex++;renderAlbum()});
+
+document.addEventListener('keydown',e=>{
+  if(!albumModal.classList.contains('open'))return;
+  if(e.key==='Escape')closeAlbum();
+  if(e.key==='ArrowLeft'){albumIndex--;renderAlbum()}
+  if(e.key==='ArrowRight'){albumIndex++;renderAlbum()}
+});
+
+let albumTouchX=null;
+albumModal.addEventListener('touchstart',e=>{
+  if(e.touches.length===1)albumTouchX=e.touches[0].clientX;
+},{passive:true});
+albumModal.addEventListener('touchend',e=>{
+  if(albumTouchX===null)return;
+  const dx=e.changedTouches[0].clientX-albumTouchX;
+  albumTouchX=null;
+  if(Math.abs(dx)>45){
+    if(dx<0)albumIndex++; else albumIndex--;
+    renderAlbum();
+  }
+},{passive:true});
 
 function setHeroActive(index){
   if(index===heroIndex||index<0||index>=heroSlides.length)return;
@@ -823,7 +1072,7 @@ function wheelTick(){
 const canSmoothWheel=window.matchMedia('(hover: hover) and (pointer: fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(canSmoothWheel){
   window.addEventListener('wheel',e=>{
-    if(e.ctrlKey||mobileNav.classList.contains('open'))return;
+    if(e.ctrlKey||mobileNav.classList.contains('open')||albumModal.classList.contains('open'))return;
     e.preventDefault();
     const raw=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
     targetScroll=Math.max(0,Math.min(maxScroll(),targetScroll+raw*0.95));
@@ -890,67 +1139,35 @@ function onScrollFrame(){
 window.addEventListener('scroll',()=>{if(!scrollTicking){scrollTicking=true;requestAnimationFrame(onScrollFrame)}},{passive:true});
 
 const cityKeys=['minsk','brest','gomel','grodno','vitebsk','mogilev'];
-const categoryOrder=['wet','rope','spray','lift','story','other'];
-const galleryItems=[];
 const imgRegex=/\.(jpe?g|png|webp|avif)$/i;
 
 function naturalScore(name){
   const m=name.match(/-(\d+)\.(jpe?g|png|webp|avif)$/i);
   return m?parseInt(m[1],10):0;
 }
-function detectCity(name){
-  const lower=name.toLowerCase();
-  for(const c of cityKeys){if(lower.includes(c))return c}
-  return null;
-}
-function detectCategory(name){
-  const lower=name.toLowerCase();
-  if(/^hero/i.test(lower)||/4599/i.test(lower))return 'hero';
-  if(/^wet/i.test(lower)||/fasad/i.test(lower)||/mokr/i.test(lower)||/utepl/i.test(lower))return 'wet';
-  if(/^rope/i.test(lower)||/verev/i.test(lower)||/alpin/i.test(lower))return 'rope';
-  if(/^spray/i.test(lower)||/apparat/i.test(lower)||/airless/i.test(lower))return 'spray';
-  if(/^lift/i.test(lower)||/avtovysh/i.test(lower)||/genie/i.test(lower)||/sinoboom/i.test(lower))return 'lift';
-  if(/^story/i.test(lower))return 'story';
-  return 'other';
-}
 
-function buildCities(){
+function buildCitiesFromManifest(citiesObj){
   if(!citiesGrid)return;
   citiesGrid.querySelectorAll('.city-card').forEach(card=>{
     const key=card.getAttribute('data-city');
     const img=card.querySelector('.city-media img');
     const media=card.querySelector('.city-media');
-    if(!img||!media)return;
-    const matches=allRepoImages.filter(f=>f.toLowerCase().includes(key)).sort((a,b)=>naturalScore(b)-naturalScore(a));
-    if(matches.length){
-      img.src=matches[0];
+    const list=(citiesObj&&citiesObj[key])||[];
+    if(img&&media&&list.length){
+      img.src=list[0];
       img.onload=()=>{img.classList.add('loaded');media.classList.add('has-photo');markOrientation(img,media,null)};
       img.onerror=()=>{img.classList.remove('loaded');media.classList.remove('has-photo')};
     }
   });
 }
 
-function buildGallery(){
+function buildGalleryFromManifest(worksList){
   if(!worksGrid)return;
   worksGrid.innerHTML='';
-  galleryItems.length=0;
+  albumThumbs.innerHTML='';
+  albumPhotos=(worksList||[]).slice();
 
-  const grouped={};
-  categoryOrder.forEach(cat=>grouped[cat]=[]);
-
-  allRepoImages.forEach(name=>{
-    if(detectCity(name))return;
-    const cat=detectCategory(name);
-    if(cat==='hero')return;
-    grouped[cat].push(name);
-  });
-
-  categoryOrder.forEach(cat=>{
-    grouped[cat].sort((a,b)=>naturalScore(b)-naturalScore(a));
-    grouped[cat].forEach((name,idx)=>{galleryItems.push({name,cat,idx:idx+1})});
-  });
-
-  if(!galleryItems.length){
+  if(!albumPhotos.length){
     if(worksEmpty){
       worksEmpty.style.display='block';
       worksEmpty.textContent=worksEmpty.getAttribute('data-'+currentLang);
@@ -959,112 +1176,41 @@ function buildGallery(){
   }
   if(worksEmpty)worksEmpty.style.display='none';
 
-  galleryItems.forEach((item,i)=>{
+  albumPhotos.forEach((name,i)=>{
     const card=document.createElement('div');
     card.className='work-card reveal';
-    card.style.setProperty('--d',(i%6)*70+'ms');
+    card.style.setProperty('--d',(i%6)*60+'ms');
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label','Открыть фото '+(i+1));
+
     const media=document.createElement('div');
     media.className='work-media';
     const img=document.createElement('img');
-    img.src=item.name;img.alt='Vysokie Horizonty';img.loading='lazy';img.decoding='async';
+    img.src=name;img.alt='Vysokie Horizonty';img.loading='lazy';img.decoding='async';
     markOrientation(img,media,card);
     media.appendChild(img);
     card.appendChild(media);
+
+    const openHandler=()=>openAlbum(i);
+    card.addEventListener('click',openHandler);
+    card.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openHandler()}
+    });
+
     worksGrid.appendChild(card);
+
+    const thumb=document.createElement('button');
+    thumb.type='button';
+    thumb.className='album-thumb';
+    thumb.setAttribute('aria-label','Фото '+(i+1));
+    const tImg=document.createElement('img');
+    tImg.src=name;tImg.alt='';
+    thumb.appendChild(tImg);
+    thumb.addEventListener('click',()=>{albumIndex=i;renderAlbum()});
+    albumThumbs.appendChild(thumb);
   });
   observeNewReveals();
-}
-
-function pickBest(list,regexList,exactList){
-  if(exactList&&exactList.length){
-    for(const ex of exactList){
-      const hit=list.find(f=>f.toLowerCase()===ex.toLowerCase());
-      if(hit)return hit;
-    }
-  }
-  const matched=list.filter(f=>regexList.some(rx=>rx.test(f)));
-  if(!matched.length)return null;
-  matched.sort((a,b)=>naturalScore(b)-naturalScore(a));
-  return matched[0];
-}
-
-async function initPhotos(){
-  const imgs=document.querySelectorAll('img[data-role]');
-  assigned={};allRepoImages=[];
-
-  try{
-    const res=await fetch('https://api.github.com/repos/banksym/banksym.github.io/contents/?ref=main&t='+Date.now());
-    if(res.ok){
-      const data=await res.json();
-      allRepoImages=data.filter(i=>i.type==='file'&&imgRegex.test(i.name)).map(i=>i.name);
-    }
-  }catch(e){}
-
-  const rules={
-    wet:{exact:['wet.jpg','wet.jpeg','wet.webp','wet.png'],regex:[/^wet/i,/fasad/i,/mokr/i,/utepl/i]},
-    rope:{exact:['rope.jpg','rope.jpeg','rope.webp','rope.png'],regex:[/^rope/i,/verev/i,/alpin/i]},
-    spray:{exact:['spray.jpg','spray.jpeg','spray.webp','spray.png'],regex:[/^spray/i,/apparat/i,/airless/i]},
-    lift:{exact:['lift.jpg','lift.jpeg','lift.webp','lift.png'],regex:[/^lift/i,/avtovysh/i,/genie/i,/sinoboom/i]},
-    hero:{exact:['hero.jpg','hero.jpeg','hero.webp','hero.png'],regex:[/^hero/i,/4599/i]},
-    story:{exact:['story.jpg','story.jpeg','story.webp','story.png'],regex:[/^story/i]}
-  };
-
-  for(const role in rules){
-    const best=pickBest(allRepoImages,rules[role].regex,rules[role].exact);
-    if(best)assigned[role]=best;
-  }
-
-  async function tryLoad(role,filename){
-    if(assigned[role])return;
-    return new Promise(resolve=>{
-      const t=new Image();
-      t.onload=()=>{assigned[role]=filename;resolve(true)};
-      t.onerror=()=>resolve(false);
-      t.src=filename;
-    });
-  }
-
-  const fallbackNames={
-    wet:['wet.jpg','wet.jpeg','wet.webp','wet.png','uteplenie.jpg'],
-    rope:['rope.jpg','rope.jpeg','rope.webp','rope.png','shvy.jpg'],
-    spray:['spray.jpg','spray.jpeg','spray.webp','spray.png','otliv.jpg'],
-    lift:['lift.jpg','lift.jpeg','lift.webp','lift.png'],
-    hero:['hero.jpg','hero.jpeg','hero.webp','hero.png','IMG_4599.jpeg','IMG_4599.jpg'],
-    story:['story.jpg','story.jpeg','story.webp','story.png']
-  };
-
-  for(const role in fallbackNames){
-    if(!assigned[role]){
-      for(const name of fallbackNames[role]){if(await tryLoad(role,name))break}
-    }
-  }
-
-  const used=new Set(Object.values(assigned));
-  const order=['hero','wet','rope','spray','lift','story'];
-  for(const role of order){
-    if(!assigned[role]){
-      const next=allRepoImages.find(f=>!used.has(f));
-      if(next){assigned[role]=next;used.add(next)}
-    }
-  }
-
-  imgs.forEach(img=>{
-    const role=img.getAttribute('data-role');
-    if(assigned[role]){
-      img.src=assigned[role];
-      const mediaWrap=img.closest('.card-media,.story-photo');
-      markOrientation(img,mediaWrap,null);
-    }else img.style.display='none';
-  });
-
-  buildCities();
-  buildGallery();
-
-  const heroFiles=[];
-  if(assigned.hero)heroFiles.push(assigned.hero);
-  Object.values(assigned).forEach(f=>{if(f&&!heroFiles.includes(f))heroFiles.push(f)});
-  allRepoImages.forEach(f=>{if(!heroFiles.includes(f))heroFiles.push(f)});
-  setupHeroSlider(heroFiles.slice(0,8));
 }
 
 function setupHeroSlider(files){
@@ -1086,6 +1232,88 @@ function setupHeroSlider(files){
   if(heroSlides.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     setInterval(()=>{if(window.scrollY<60&&!document.hidden)setHeroActive((heroIndex+1)%heroSlides.length)},5500);
   }
+}
+
+async function initPhotos(){
+  const imgs=document.querySelectorAll('img[data-role]');
+  assigned={};allRepoImages=[];
+
+  let manifest=null;
+  try{
+    const res=await fetch('photos.json?t='+Date.now());
+    if(res.ok)manifest=await res.json();
+  }catch(e){}
+
+  if(manifest&&(manifest.works||manifest.assigned)){
+    assigned=manifest.assigned||{};
+    allRepoImages=manifest.allImages||[];
+
+    imgs.forEach(img=>{
+      const role=img.getAttribute('data-role');
+      if(assigned[role]){
+        img.src=assigned[role];
+        const mediaWrap=img.closest('.card-media,.story-photo');
+        markOrientation(img,mediaWrap,null);
+      }else img.style.display='none';
+    });
+
+    buildCitiesFromManifest(manifest.cities||{});
+    buildGalleryFromManifest(manifest.works||[]);
+
+    const heroFiles=(manifest.heroSlides&&manifest.heroSlides.length)
+      ? manifest.heroSlides
+      : [...new Set([assigned.hero,...Object.values(assigned)].filter(Boolean))];
+    setupHeroSlider(heroFiles.slice(0,8));
+    return;
+  }
+
+  try{
+    const res=await fetch('https://api.github.com/repos/banksym/banksym.github.io/contents/?ref=main&t='+Date.now());
+    if(res.ok){
+      const data=await res.json();
+      allRepoImages=data.filter(i=>i.type==='file'&&imgRegex.test(i.name)).map(i=>i.name);
+    }
+  }catch(e){}
+
+  const pickBest=(list,regexList,exactList)=>{
+    if(exactList&&exactList.length){
+      for(const ex of exactList){
+        const hit=list.find(f=>f.toLowerCase()===ex.toLowerCase());
+        if(hit)return hit;
+      }
+    }
+    const matched=list.filter(f=>regexList.some(rx=>rx.test(f)));
+    if(!matched.length)return null;
+    matched.sort((a,b)=>naturalScore(b)-naturalScore(a));
+    return matched[0];
+  };
+
+  const rules={
+    wet:{exact:['wet.jpg','wet.jpeg','wet.webp','wet.png'],regex:[/^wet/i,/fasad/i,/mokr/i,/utepl/i]},
+    rope:{exact:['rope.jpg','rope.jpeg','rope.webp','rope.png'],regex:[/^rope/i,/verev/i,/alpin/i]},
+    spray:{exact:['spray.jpg','spray.jpeg','spray.webp','spray.png'],regex:[/^spray/i,/apparat/i,/airless/i]},
+    lift:{exact:['lift.jpg','lift.jpeg','lift.webp','lift.png'],regex:[/^lift/i,/avtovysh/i,/genie/i,/sinoboom/i]},
+    hero:{exact:['hero.jpg','hero.jpeg','hero.webp','hero.png'],regex:[/^hero/i,/4599/i]},
+    story:{exact:['story.jpg','story.jpeg','story.webp','story.png'],regex:[/^story/i]}
+  };
+
+  for(const role in rules){
+    const best=pickBest(allRepoImages,rules[role].regex,rules[role].exact);
+    if(best)assigned[role]=best;
+  }
+
+  imgs.forEach(img=>{
+    const role=img.getAttribute('data-role');
+    if(assigned[role]){
+      img.src=assigned[role];
+      const mediaWrap=img.closest('.card-media,.story-photo');
+      markOrientation(img,mediaWrap,null);
+    }else img.style.display='none';
+  });
+
+  buildGalleryFromManifest(allRepoImages.filter(f=>!/^hero/i.test(f)&&!/4599/i.test(f)));
+  const heroFiles=[assigned.hero,...Object.values(assigned)].filter(Boolean);
+  setupHeroSlider([...new Set(heroFiles)].slice(0,8));
 }
 
 initPhotos();
