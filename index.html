@@ -235,7 +235,7 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .city-desc{margin:0;color:var(--muted);font-size:.92rem;flex:1}
 .cities-note{margin-top:24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.86rem}
 
-/* === ФОТОАЛЬБОМ (КОМПАКТНАЯ СЕТКА) === */
+/* ФОТОАЛЬБОМ */
 .works-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -250,156 +250,79 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
   cursor:pointer;
   transition:border-color .3s,transform .35s cubic-bezier(.22,1,.36,1);
 }
-.work-card:hover{
-  border-color:var(--border-strong);
-  transform:translateY(-3px);
-}
-.work-card .work-media{
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  background:#151515;
-}
+.work-card:hover{border-color:var(--border-strong);transform:translateY(-3px)}
+.work-card .work-media{width:100%;height:100%;overflow:hidden;background:#151515}
 .work-card .work-media img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
+  width:100%;height:100%;object-fit:cover;object-position:center;
   transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .3s;
 }
-.work-card:hover .work-media img{
-  transform:scale(1.06);
-}
+.work-card:hover .work-media img{transform:scale(1.06)}
 .work-card::after{
-  content:"";
-  position:absolute;
-  inset:0;
+  content:"";position:absolute;inset:0;
   background:linear-gradient(to top,rgba(0,0,0,.45),transparent 45%);
-  opacity:0;
-  transition:opacity .3s;
-  pointer-events:none;
+  opacity:0;transition:opacity .3s;pointer-events:none;
 }
 .work-card:hover::after{opacity:1}
 .works-empty{color:var(--muted);font-size:.95rem}
-.album-hint{
-  margin-top:16px;
-  font-size:.8rem;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--muted);
-}
+.album-hint{margin-top:16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-/* === ПОЛНОЭКРАННЫЙ АЛЬБОМ / ЛАЙТБОКС === */
+/* ЛАЙТБОКС / АЛЬБОМ */
 .album-modal{
-  position:fixed;
-  inset:0;
-  z-index:400;
+  position:fixed;inset:0;z-index:400;
   background:rgba(6,6,7,.96);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  display:flex;
-  flex-direction:column;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .25s ease;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
 }
-.album-modal.open{
-  opacity:1;
-  pointer-events:auto;
-}
+.album-modal.open{opacity:1;pointer-events:auto}
 .album-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:calc(14px + env(safe-area-inset-top)) 18px 12px;
   border-bottom:1px solid var(--border);
 }
-.album-counter{
-  font-size:.82rem;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--accent);
-}
+.album-counter{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .album-close{
-  width:42px;
-  height:42px;
-  border-radius:999px;
-  border:1px solid var(--border-strong);
-  background:transparent;
-  color:var(--text);
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  padding:0;
+  width:42px;height:42px;border-radius:999px;
+  border:1px solid var(--border-strong);background:transparent;color:var(--text);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
 }
 .album-close:hover{background:var(--accent);color:var(--accent-dark);border-color:var(--accent)}
 .album-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none}
-
 .album-stage{
-  position:relative;
-  flex:1;
-  min-height:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  position:relative;flex:1;min-height:0;
+  display:flex;align-items:center;justify-content:center;
   padding:14px 56px;
 }
 .album-image{
-  max-width:100%;
-  max-height:100%;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  border-radius:4px;
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;border-radius:4px;
   box-shadow:0 20px 60px rgba(0,0,0,.6);
   user-select:none;
 }
 .album-arrow{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:44px;
-  height:44px;
-  border-radius:999px;
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:999px;
   border:1px solid var(--border-strong);
-  background:rgba(15,15,17,.72);
-  color:var(--text);
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  padding:0;
-  z-index:2;
+  background:rgba(15,15,17,.72);color:var(--text);
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;z-index:2;
   transition:background .2s,color .2s,border-color .2s;
 }
 .album-arrow:hover{background:var(--accent);color:var(--accent-dark);border-color:var(--accent)}
 .album-arrow.prev{left:10px}
 .album-arrow.next{right:10px}
 .album-arrow svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-
 .album-thumbs{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
+  display:flex;gap:8px;overflow-x:auto;
   padding:10px 16px calc(12px + env(safe-area-inset-bottom));
   border-top:1px solid var(--border);
   scrollbar-width:none;
 }
 .album-thumbs::-webkit-scrollbar{display:none}
 .album-thumb{
-  flex:0 0 62px;
-  width:62px;
-  height:62px;
-  border-radius:6px;
-  overflow:hidden;
-  border:1px solid var(--border);
-  opacity:.45;
-  cursor:pointer;
-  transition:opacity .2s,border-color .2s;
-  padding:0;
-  background:#111;
+  flex:0 0 62px;width:62px;height:62px;border-radius:6px;overflow:hidden;
+  border:1px solid var(--border);opacity:.45;cursor:pointer;
+  transition:opacity .2s,border-color .2s;padding:0;background:#111;
 }
 .album-thumb.active{opacity:1;border-color:var(--accent)}
 .album-thumb img{width:100%;height:100%;object-fit:cover}
@@ -469,6 +392,33 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .to-top:hover{background:var(--accent);color:var(--accent-dark);border-color:var(--accent)}
 .to-top svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
+/* ВИДЖЕТ ДАТА/ВРЕМЯ + ПОГОДА (ВСЕГДА EN) */
+#vh-info{
+  position:fixed;
+  left:max(12px,env(safe-area-inset-left));
+  bottom:max(14px,env(safe-area-inset-bottom));
+  z-index:170;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:7px 11px;
+  border-radius:12px;
+  background:rgba(13,13,13,.82);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.16);
+  color:#e4e4e7;
+  font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  font-size:.68rem;
+  letter-spacing:.10em;
+  text-transform:uppercase;
+  line-height:1.35;
+  pointer-events:none;
+  user-select:none;
+  max-width:calc(100vw - 76px);
+}
+#vh-info .vh-muted{opacity:.75}
+
 .reveal{opacity:0;transform:translateY(44px);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
@@ -490,14 +440,8 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .header-inner{min-height:62px}
 .hero{min-height:90svh;padding:80px 0 64px}
 .services-grid,.cities-grid{grid-template-columns:1fr}
-/* На телефоне альбом в 2 колонки, чтобы не листать вниз */
-.works-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-}
-.work-card{
-  aspect-ratio:1/1;
-}
+.works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.work-card{aspect-ratio:1/1}
 .story-facts{grid-template-columns:1fr}
 .md-grid{grid-template-columns:1fr;gap:24px;padding:34px 0 40px}
 .md-cta-buttons,.coop-actions{width:100%;flex-direction:column}
@@ -513,6 +457,7 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 .album-stage{padding:10px 12px}
 .album-arrow.prev{left:6px}
 .album-arrow.next{right:6px}
+#vh-info{font-size:.62rem;padding:6px 10px;bottom:14px;left:10px}
 }
 @media(max-width:380px){
 :root{--gutter:14px}
@@ -957,6 +902,12 @@ h2{font-size:clamp(1.65rem,4.4vw,2.75rem);font-weight:300;letter-spacing:-.03em;
 <div class="album-thumbs" id="albumThumbs"></div>
 </div>
 
+<!-- ВИДЖЕТ: ДАТА/ВРЕМЯ (EN) + ПОГОДА В МИНСКЕ -->
+<div id="vh-info" aria-hidden="true">
+<span id="vh-dt">—</span>
+<span id="vh-wx" class="vh-muted">MINSK · —</span>
+</div>
+
 <button class="to-top" id="toTop" type="button" aria-label="Наверх">
 <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
@@ -993,7 +944,7 @@ function markOrientation(img,container,card){
   else img.addEventListener('load',apply,{once:true});
 }
 
-/* === АЛЬБОМ / ЛАЙТБОКС === */
+/* АЛЬБОМ / ЛАЙТБОКС */
 function renderAlbum(){
   if(!albumPhotos.length)return;
   albumIndex=(albumIndex+albumPhotos.length)%albumPhotos.length;
@@ -1006,7 +957,6 @@ function renderAlbum(){
     if(i===albumIndex)btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
   });
 }
-
 function openAlbum(index){
   if(!albumPhotos.length)return;
   albumIndex=index;
@@ -1015,13 +965,11 @@ function openAlbum(index){
   document.body.style.overflow='hidden';
   renderAlbum();
 }
-
 function closeAlbum(){
   albumModal.classList.remove('open');
   albumModal.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
 }
-
 albumClose.addEventListener('click',closeAlbum);
 albumModal.addEventListener('click',e=>{
   if(e.target===albumModal||e.target===document.getElementById('albumStage'))closeAlbum();
@@ -1057,6 +1005,7 @@ function setHeroActive(index){
   heroSlides[heroIndex].classList.add('active');
 }
 
+/* ПЛАВНЫЙ СКРОЛЛ + ИНЕРЦИЯ КОЛЁСИКА */
 let targetScroll=window.scrollY,currentScroll=window.scrollY,wheelRaf=null,wheelActive=false,lastScrollY=window.scrollY,scrollTicking=false;
 const maxScroll=()=>Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
 function setScrollImmediate(y){
@@ -1331,6 +1280,81 @@ function setLang(lang){
 }
 btn.addEventListener('click',()=>setLang(currentLang==='ru'?'en':'ru'));
 setLang(currentLang);
+
+/* ВИДЖЕТ: ТОЛЬКО АНГЛИЙСКИЙ */
+(function(){
+  const dtEl=document.getElementById('vh-dt');
+  const wxEl=document.getElementById('vh-wx');
+  if(!dtEl||!wxEl)return;
+
+  const EN_WEEKDAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const EN_MONTHS=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+
+  function updateDateTime(){
+    try{
+      const now=new Date();
+      const parts=new Intl.DateTimeFormat('en-GB',{
+        timeZone:'Europe/Minsk',
+        weekday:'short',
+        day:'2-digit',
+        month:'short',
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit',
+        hour12:false
+      }).formatToParts(now);
+
+      const map={};
+      parts.forEach(p=>{map[p.type]=p.value});
+
+      const wdIdx=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(map.weekday);
+      const moIdx=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(map.month);
+
+      const wd=wdIdx>=0?EN_WEEKDAYS[wdIdx]:String(map.weekday||'').toUpperCase();
+      const mo=moIdx>=0?EN_MONTHS[moIdx]:String(map.month||'').toUpperCase();
+
+      dtEl.textContent=wd+' '+(map.day||'--')+' '+mo+' · '+(map.hour||'--')+':'+(map.minute||'--')+':'+(map.second||'--');
+    }catch(e){
+      dtEl.textContent='-- --- --- · --:--:--';
+    }
+  }
+  updateDateTime();
+  setInterval(updateDateTime,1000);
+
+  const weatherMap={
+    0:'CLEAR',1:'MAINLY CLEAR',2:'PARTLY CLOUDY',3:'OVERCAST',
+    45:'FOG',48:'FOG',
+    51:'LIGHT DRIZZLE',53:'DRIZZLE',55:'DENSE DRIZZLE',
+    56:'FREEZING DRIZZLE',57:'FREEZING DRIZZLE',
+    61:'LIGHT RAIN',63:'RAIN',65:'HEAVY RAIN',
+    66:'FREEZING RAIN',67:'FREEZING RAIN',
+    71:'LIGHT SNOW',73:'SNOW',75:'HEAVY SNOW',77:'SNOW GRAINS',
+    80:'RAIN SHOWERS',81:'RAIN SHOWERS',82:'VIOLENT SHOWERS',
+    85:'SNOW SHOWERS',86:'SNOW SHOWERS',
+    95:'THUNDERSTORM',96:'THUNDERSTORM',99:'THUNDERSTORM'
+  };
+
+  const weatherUrl='https://api.open-meteo.com/v1/forecast?latitude=53.9006&longitude=27.5667&current_weather=true&timezone=Europe%2FMinsk';
+
+  async function updateWeather(){
+    try{
+      const res=await fetch(weatherUrl);
+      if(!res.ok)throw new Error('http '+res.status);
+      const data=await res.json();
+      const cur=data.current_weather;
+      if(!cur||typeof cur.temperature!=='number')throw new Error('no data');
+
+      const t=Math.round(cur.temperature);
+      const sign=t>0?'+':'';
+      const desc=weatherMap[cur.weathercode]?' · '+weatherMap[cur.weathercode]:'';
+      wxEl.textContent='MINSK · '+sign+t+'°C'+desc;
+    }catch(e){
+      wxEl.textContent='MINSK · —';
+    }
+  }
+  updateWeather();
+  setInterval(updateWeather,15*60*1000);
+})();
 </script>
 </body>
 </html>
